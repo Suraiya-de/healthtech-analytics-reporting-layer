@@ -1,0 +1,5 @@
+query,cold_ms,median_warm_ms,min_warm_ms,max_warm_ms,warm_runs
+01_busy_by_specialty,2365.9,2187.4,1778.9,2468.1,5
+02_diagnosis_procedure_combos,2930.0,2822.1,2672.0,2893.4,5
+03_readmission_by_specialty,2377.8,2544.2,2228.2,2947.6,5
+04_revenue_by_specialty,2484.0,1977.6,1841.3,2261.4,5
