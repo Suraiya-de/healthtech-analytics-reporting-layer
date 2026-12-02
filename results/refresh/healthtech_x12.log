@@ -1,21 +1,7 @@
-== refresh healthtech_x12 started 2026-12-02T03:35:41Z
+== refresh healthtech_x12 started 2026-12-02T11:24:52Z
 DO
-NOTICE:  drop cascades to 14 other objects
-DETAIL:  drop cascades to table reporting_build.dim_date
-drop cascades to table reporting_build.dim_specialty
-drop cascades to table reporting_build.dim_department
-drop cascades to table reporting_build.dim_patient
-drop cascades to table reporting_build.dim_provider
-drop cascades to table reporting_build.fact_encounter
-drop cascades to table reporting_build.fact_diagnosis
-drop cascades to table reporting_build.fact_procedure
-drop cascades to table reporting_build.fact_billing
-drop cascades to table reporting_build.dim_provider_department
-drop cascades to table reporting_build.agg_specialty_month
-drop cascades to table reporting_build.agg_specialty_month_revenue
-drop cascades to table reporting_build.agg_diagnosis_procedure
-drop cascades to table reporting_build.refresh_metadata
 DROP SCHEMA
+NOTICE:  schema "reporting_build" does not exist, skipping
 CREATE SCHEMA
 CREATE TABLE
 CREATE TABLE
@@ -42,67 +28,69 @@ CREATE INDEX
 CREATE INDEX
 Timing is on.
 SET
-Time: 0.234 ms
+Time: 0.302 ms
 INSERT 0 812
-Time: 1288.680 ms (00:01.289)
+Time: 808.176 ms
 INSERT 0 13
-Time: 4.993 ms
+Time: 3.872 ms
 INSERT 0 34
-Time: 4.229 ms
+Time: 4.174 ms
 INSERT 0 40521
-Time: 198.357 ms
+Time: 151.369 ms
 INSERT 0 319
-Time: 6.251 ms
+Time: 5.216 ms
 INSERT 0 1664256
-Time: 27033.491 ms (00:27.033)
-UPDATE 1598292
-Time: 72341.673 ms (01:12.342)
+Time: 22930.099 ms (00:22.930)
+UPDATE 1597188
+Time: 124856.317 ms (02:04.856)
+UPDATE 1656336
+Time: 78622.723 ms (01:18.623)
 INSERT 0 3067344
-Time: 42182.463 ms (00:42.182)
+Time: 47171.167 ms (00:47.171)
 INSERT 0 1516524
-Time: 17584.943 ms (00:17.585)
+Time: 14418.687 ms (00:14.419)
 INSERT 0 1630584
-Time: 25977.736 ms (00:25.978)
+Time: 16635.190 ms (00:16.635)
 INSERT 0 494
-Time: 950.226 ms
+Time: 534.302 ms
 INSERT 0 864
-Time: 6185.216 ms (00:06.185)
+Time: 3294.656 ms (00:03.295)
 INSERT 0 288
-Time: 4913.426 ms (00:04.913)
+Time: 3877.922 ms (00:03.878)
 INSERT 0 555
-Time: 16582.125 ms (00:16.582)
+Time: 11335.888 ms (00:11.336)
 INSERT 0 1
-Time: 126.002 ms
+Time: 129.917 ms
 ANALYZE
-Time: 4.886 ms
+Time: 4.850 ms
 ANALYZE
-Time: 81.884 ms
+Time: 84.642 ms
 ANALYZE
-Time: 4.922 ms
+Time: 4.641 ms
 ANALYZE
-Time: 3.838 ms
+Time: 6.955 ms
 ANALYZE
-Time: 3.625 ms
+Time: 7.474 ms
 ANALYZE
-Time: 339.390 ms
+Time: 239.389 ms
 ANALYZE
-Time: 360.700 ms
+Time: 225.900 ms
 ANALYZE
-Time: 221.617 ms
+Time: 219.399 ms
 ANALYZE
-Time: 257.332 ms
+Time: 213.092 ms
 ANALYZE
-Time: 4.374 ms
+Time: 3.965 ms
 ANALYZE
-Time: 5.140 ms
+Time: 4.230 ms
 ANALYZE
-Time: 5.215 ms
+Time: 3.958 ms
 ANALYZE
-Time: 5.527 ms
+Time: 4.384 ms
 validation: 0|
 # Data health: healthtech_x12
 
-Checked at 2026-12-02T03:40:02Z against schema `reporting_build`.
+Checked at 2026-12-02T11:30:44Z against schema `reporting_build`.
 This is the build that becomes live when the refresh commits.
 
 | Check | Category | Value | Status | Note |
@@ -144,4 +132,4 @@ ALTER SCHEMA
 GRANT
 GRANT
 COMMIT
-== refresh healthtech_x12 finished 2026-12-02T03:40:03Z
+== refresh healthtech_x12 finished 2026-12-02T11:30:45Z

@@ -1,0 +1,10 @@
+== rebuild check started 2026-12-02T11:37:01Z
+psql:schema.sql:6: NOTICE:  schema "clinical" does not exist, skipping
+ billing     |  546448
+ encounters  |  554752
+validation: 0|
+01_busy_by_specialty: identical (868 lines)
+02_diagnosis_procedure_combos: identical (29 lines)
+03_readmission_by_specialty: identical (16 lines)
+04_revenue_by_specialty: identical (292 lines)
+== rebuild check finished 2026-12-02T11:38:58Z, 0 report(s) differ

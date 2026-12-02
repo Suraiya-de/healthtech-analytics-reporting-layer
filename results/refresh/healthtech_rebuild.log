@@ -1,8 +1,9 @@
-== refresh healthtech_rebuild started 2026-12-02T02:56:18Z
+== refresh healthtech_rebuild started 2026-12-02T11:37:19Z
 DO
-DROP SCHEMA
 NOTICE:  schema "reporting_build" does not exist, skipping
+DROP SCHEMA
 CREATE SCHEMA
+CREATE TABLE
 CREATE TABLE
 CREATE TABLE
 CREATE TABLE
@@ -27,62 +28,89 @@ CREATE INDEX
 CREATE INDEX
 Timing is on.
 SET
-Time: 0.276 ms
+Time: 0.257 ms
 INSERT 0 812
-Time: 388.047 ms
+Time: 248.795 ms
 INSERT 0 13
-Time: 5.553 ms
+Time: 4.011 ms
 INSERT 0 34
-Time: 4.455 ms
+Time: 6.157 ms
 INSERT 0 40521
-Time: 211.400 ms
+Time: 168.927 ms
 INSERT 0 319
-Time: 6.344 ms
+Time: 5.981 ms
 INSERT 0 554752
-Time: 11624.881 ms (00:11.625)
-UPDATE 532764
-Time: 23619.958 ms (00:23.620)
+Time: 7618.733 ms (00:07.619)
+UPDATE 532396
+Time: 19197.056 ms (00:19.197)
+UPDATE 552112
+Time: 17237.965 ms (00:17.238)
 INSERT 0 1022448
-Time: 19541.272 ms (00:19.541)
+Time: 10939.251 ms (00:10.939)
 INSERT 0 505508
-Time: 8426.561 ms (00:08.427)
+Time: 4490.667 ms (00:04.491)
 INSERT 0 543528
-Time: 6487.674 ms (00:06.488)
+Time: 5703.654 ms (00:05.704)
 INSERT 0 494
-Time: 234.217 ms
+Time: 233.059 ms
 INSERT 0 864
-Time: 1079.240 ms (00:01.079)
+Time: 1065.234 ms (00:01.065)
 INSERT 0 288
-Time: 1238.069 ms (00:01.238)
+Time: 1200.680 ms (00:01.201)
 INSERT 0 555
-Time: 6380.411 ms (00:06.380)
+Time: 5492.534 ms (00:05.493)
+INSERT 0 1
+Time: 46.368 ms
 ANALYZE
-Time: 4.664 ms
+Time: 4.213 ms
 ANALYZE
-Time: 78.126 ms
+Time: 77.987 ms
 ANALYZE
-Time: 4.692 ms
+Time: 4.694 ms
 ANALYZE
-Time: 3.823 ms
+Time: 3.369 ms
 ANALYZE
-Time: 3.412 ms
+Time: 3.562 ms
 ANALYZE
-Time: 203.150 ms
+Time: 219.369 ms
 ANALYZE
-Time: 145.223 ms
+Time: 131.446 ms
 ANALYZE
-Time: 112.480 ms
+Time: 99.341 ms
 ANALYZE
-Time: 149.302 ms
+Time: 138.024 ms
 ANALYZE
-Time: 4.331 ms
+Time: 4.096 ms
 ANALYZE
-Time: 4.380 ms
+Time: 4.823 ms
 ANALYZE
-Time: 4.087 ms
+Time: 4.281 ms
 ANALYZE
-Time: 5.375 ms
+Time: 5.344 ms
 validation: 0|
+# Data health: healthtech_rebuild
+
+Checked at 2026-12-02T11:38:50Z against schema `reporting_build`.
+This is the build that becomes live when the refresh commits.
+
+| Check | Category | Value | Status | Note |
+|---|---|---|---|---|
+| encounters sourced from a missing patient or provider | source | 1340 rows | INFO | inherited from the source, kept at key -1 |
+| patients with an expired discharge and later visits | definitions | 1812 patients | INFO | awaiting the source team on what expired means |
+| procedure codes that pair with every diagnosis code | definitions | 15 codes | INFO | procedures unrelated to diagnoses; question 2 is flagged |
+| bill rows whose encounter is absent | integrity | 0 rows | PASS |  |
+| bills marked paid with nothing paid | money | 16.7 percent | PASS | known defect: status contradicts amounts |
+| bills where charge is not paid plus written off plus outstanding | integrity | 0 rows | PASS |  |
+| difference between summary encounters and fact rows | integrity | 0 rows | PASS |  |
+| eligible discharges with no readmission answer | completeness | 0 rows | PASS | every eligible discharge is true or false |
+| encounters carrying a department | coverage | 58.6 percent | PASS | department exists from 2025-07 only |
+| encounters whose patient or provider resolves but mapped to unknown | integrity | 0 rows | PASS | a reference that resolves in the source must never become unknown |
+| encounters with more than one bill after deduplication | integrity | 0 rows | PASS |  |
+| hours since the layer was built | freshness | 0.0 hours | PASS | the layer is as fresh as the last rebuild |
+| months covered by the layer | coverage | 24 months | PASS | the extract spans 24 months |
+| negative bills | money | 0.10 percent | PASS | treated as refunds |
+
+**Overall: PASS** — 11 pass, 0 warn, 0 fail, 3 info.
 BEGIN
 DROP SCHEMA
 psql:/lab/sql/30_layer/04_swap.sql:7: NOTICE:  schema "reporting" does not exist, skipping
@@ -90,4 +118,4 @@ ALTER SCHEMA
 GRANT
 GRANT
 COMMIT
-== refresh healthtech_rebuild finished 2026-12-02T02:57:56Z
+== refresh healthtech_rebuild finished 2026-12-02T11:38:51Z

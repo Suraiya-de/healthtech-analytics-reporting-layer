@@ -1,6 +1,6 @@
 # Data health: healthtech
 
-Checked at 2026-12-02T03:33:40Z against schema `reporting_build`.
+Checked at 2026-12-02T11:23:16Z against schema `reporting_build`.
 This is the build that becomes live when the refresh commits.
 
 | Check | Category | Value | Status | Note |

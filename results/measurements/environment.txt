@@ -1,5 +1,5 @@
 database: healthtech_x12
-cpus=8 memory=16653111296
+cpus=8 memory=16653119488
 
          server_version          
 ---------------------------------

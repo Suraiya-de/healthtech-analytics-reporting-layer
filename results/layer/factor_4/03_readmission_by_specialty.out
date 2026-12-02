@@ -1,0 +1,18 @@
+Timing is on.
+       specialty_name       | eligible_discharges | readmissions_30d | readmission_rate_pct | closed_discharges | literal_returns_30d | literal_rate_pct 
+----------------------------+---------------------+------------------+----------------------+-------------------+---------------------+------------------
+ General Surgery            |               29024 |             3516 |                 12.1 |             29900 |                7452 |             24.9
+ Psychiatry                 |               43360 |             4884 |                 11.3 |             44720 |               10620 |             23.7
+ Oncology                   |               56592 |             6364 |                 11.2 |             61796 |               16644 |             26.9
+ Cardiology                 |               35208 |             3908 |                 11.1 |             36224 |                8764 |             24.2
+ Emergency Medicine         |               46660 |             5156 |                 11.1 |             48056 |               11304 |             23.5
+ Obstetrics and Gynaecology |               37796 |             4188 |                 11.1 |             38892 |                9160 |             23.6
+ Orthopaedics               |               41072 |             4568 |                 11.1 |             42412 |                9920 |             23.4
+ Neurology                  |               35340 |             3844 |                 10.9 |             36388 |                8536 |             23.5
+ General Medicine           |               62952 |             6828 |                 10.8 |             64872 |               15668 |             24.2
+ Paediatrics                |               51332 |             5568 |                 10.8 |             52856 |               12688 |             24.0
+ Nephrology                 |               46720 |             5012 |                 10.7 |             48256 |               11248 |             23.3
+ Pulmonology                |               46340 |             4980 |                 10.7 |             47740 |               11432 |             23.9
+(12 rows)
+
+Time: 145.885 ms

@@ -1,7 +1,7 @@
 # Data health: healthtech_x4
 
-Checked at 2026-12-02T03:35:39Z against schema `reporting_build`.
-This is the build that becomes live when the refresh commits.
+Checked at 2026-12-02T11:36:52Z against schema `reporting`.
+This is the live layer.
 
 | Check | Category | Value | Status | Note |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ This is the build that becomes live when the refresh commits.
 | encounters carrying a department | coverage | 58.6 percent | PASS | department exists from 2025-07 only |
 | encounters whose patient or provider resolves but mapped to unknown | integrity | 0 rows | PASS | a reference that resolves in the source must never become unknown |
 | encounters with more than one bill after deduplication | integrity | 0 rows | PASS |  |
-| hours since the layer was built | freshness | 0.0 hours | PASS | the layer is as fresh as the last rebuild |
+| hours since the layer was built | freshness | 0.2 hours | PASS | the layer is as fresh as the last rebuild |
 | months covered by the layer | coverage | 24 months | PASS | the extract spans 24 months |
 | negative bills | money | 0.10 percent | PASS | treated as refunds |
 

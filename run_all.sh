@@ -74,6 +74,8 @@ done
 for scale in 4 12; do
     echo "== report outputs and plans: layer at ${scale}x"
     ./scripts/run_reports.sh sql/40_reports "healthtech_x${scale}" "results/layer/factor_${scale}" > /dev/null
+    docker compose exec -T db psql -U "$POSTGRES_USER" -d "healthtech_x${scale}" \
+        -f /lab/sql/60_figures/01_memo_figures.sql > "results/layer/factor_${scale}/memo_figures.out"
 done
 
 if [ "$run_measurements" -eq 1 ]; then

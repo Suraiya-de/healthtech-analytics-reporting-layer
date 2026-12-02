@@ -1,7 +1,7 @@
-== refresh healthtech_x4 started 2026-12-02T03:33:42Z
+== refresh healthtech_x4 started 2026-12-02T11:23:17Z
 DO
-NOTICE:  schema "reporting_build" does not exist, skipping
 DROP SCHEMA
+NOTICE:  schema "reporting_build" does not exist, skipping
 CREATE SCHEMA
 CREATE TABLE
 CREATE TABLE
@@ -28,67 +28,69 @@ CREATE INDEX
 CREATE INDEX
 Timing is on.
 SET
-Time: 0.295 ms
+Time: 0.245 ms
 INSERT 0 812
-Time: 454.685 ms
+Time: 311.197 ms
 INSERT 0 13
-Time: 4.608 ms
+Time: 4.070 ms
 INSERT 0 34
-Time: 4.601 ms
+Time: 6.804 ms
 INSERT 0 40521
-Time: 263.133 ms
+Time: 135.890 ms
 INSERT 0 319
-Time: 5.394 ms
+Time: 5.440 ms
 INSERT 0 554752
-Time: 14915.356 ms (00:14.915)
-UPDATE 532764
-Time: 26716.568 ms (00:26.717)
+Time: 8133.612 ms (00:08.134)
+UPDATE 532396
+Time: 19282.757 ms (00:19.283)
+UPDATE 552112
+Time: 18516.724 ms (00:18.517)
 INSERT 0 1022448
-Time: 18465.049 ms (00:18.465)
+Time: 10272.322 ms (00:10.272)
 INSERT 0 505508
-Time: 7654.118 ms (00:07.654)
+Time: 4480.211 ms (00:04.480)
 INSERT 0 543528
-Time: 13371.022 ms (00:13.371)
+Time: 6514.490 ms (00:06.514)
 INSERT 0 494
-Time: 358.167 ms
+Time: 193.351 ms
 INSERT 0 864
-Time: 1777.539 ms (00:01.778)
+Time: 948.962 ms
 INSERT 0 288
-Time: 3146.334 ms (00:03.146)
+Time: 1087.006 ms (00:01.087)
 INSERT 0 555
-Time: 6667.551 ms (00:06.668)
+Time: 5422.705 ms (00:05.423)
 INSERT 0 1
-Time: 90.392 ms
+Time: 80.399 ms
 ANALYZE
-Time: 5.194 ms
+Time: 4.635 ms
 ANALYZE
-Time: 136.794 ms
+Time: 76.861 ms
 ANALYZE
-Time: 5.801 ms
+Time: 4.387 ms
 ANALYZE
-Time: 3.989 ms
+Time: 3.475 ms
 ANALYZE
-Time: 3.969 ms
+Time: 3.429 ms
 ANALYZE
-Time: 282.717 ms
+Time: 1202.750 ms (00:01.203)
 ANALYZE
-Time: 209.697 ms
+Time: 1120.020 ms (00:01.120)
 ANALYZE
-Time: 160.930 ms
+Time: 142.060 ms
 ANALYZE
-Time: 200.465 ms
+Time: 1148.389 ms (00:01.148)
 ANALYZE
-Time: 4.188 ms
+Time: 4.138 ms
 ANALYZE
-Time: 5.225 ms
+Time: 4.251 ms
 ANALYZE
-Time: 5.195 ms
+Time: 3.780 ms
 ANALYZE
-Time: 5.007 ms
+Time: 4.202 ms
 validation: 0|
 # Data health: healthtech_x4
 
-Checked at 2026-12-02T03:35:39Z against schema `reporting_build`.
+Checked at 2026-12-02T11:24:51Z against schema `reporting_build`.
 This is the build that becomes live when the refresh commits.
 
 | Check | Category | Value | Status | Note |
@@ -130,4 +132,4 @@ ALTER SCHEMA
 GRANT
 GRANT
 COMMIT
-== refresh healthtech_x4 finished 2026-12-02T03:35:41Z
+== refresh healthtech_x4 finished 2026-12-02T11:24:52Z

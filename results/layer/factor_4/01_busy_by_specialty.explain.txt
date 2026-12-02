@@ -1,0 +1,31 @@
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=92.78..94.94 rows=864 width=43) (actual time=2.304..2.381 rows=864 loops=1)
+   Sort Key: d.full_date, s.specialty_name, a.visit_type
+   Sort Method: quicksort  Memory: 88kB
+   Buffers: shared hit=22
+   ->  Hash Join  (cost=26.56..50.64 rows=864 width=43) (actual time=0.390..1.119 rows=864 loops=1)
+         Hash Cond: (a.month_key = d.date_key)
+         Buffers: shared hit=16
+         ->  Hash Join  (cost=1.29..23.09 rows=864 width=43) (actual time=0.080..0.606 rows=864 loops=1)
+               Hash Cond: (a.specialty_key = s.specialty_key)
+               Buffers: shared hit=9
+               ->  Seq Scan on agg_specialty_month a  (cost=0.00..18.80 rows=864 width=34) (actual time=0.021..0.284 rows=864 loops=1)
+                     Filter: (specialty_key <> '-1'::integer)
+                     Buffers: shared hit=8
+               ->  Hash  (cost=1.13..1.13 rows=13 width=17) (actual time=0.032..0.034 rows=13 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on dim_specialty s  (cost=0.00..1.13 rows=13 width=17) (actual time=0.014..0.017 rows=13 loops=1)
+                           Buffers: shared hit=1
+         ->  Hash  (cost=15.12..15.12 rows=812 width=8) (actual time=0.294..0.295 rows=812 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 40kB
+               Buffers: shared hit=7
+               ->  Seq Scan on dim_date d  (cost=0.00..15.12 rows=812 width=8) (actual time=0.012..0.141 rows=812 loops=1)
+                     Buffers: shared hit=7
+ Planning:
+   Buffers: shared hit=244
+ Planning Time: 1.590 ms
+ Execution Time: 2.650 ms
+(27 rows)
+

@@ -1,4 +1,4 @@
-== refresh healthtech started 2026-12-02T03:33:01Z
+== refresh healthtech started 2026-12-02T11:22:46Z
 DO
 NOTICE:  schema "reporting_build" does not exist, skipping
 DROP SCHEMA
@@ -28,67 +28,69 @@ CREATE INDEX
 CREATE INDEX
 Timing is on.
 SET
-Time: 0.278 ms
+Time: 0.353 ms
 INSERT 0 812
-Time: 139.487 ms
+Time: 151.297 ms
 INSERT 0 13
-Time: 4.912 ms
+Time: 4.574 ms
 INSERT 0 34
-Time: 4.569 ms
+Time: 5.172 ms
 INSERT 0 40521
-Time: 231.438 ms
+Time: 252.995 ms
 INSERT 0 319
-Time: 9.416 ms
+Time: 7.042 ms
 INSERT 0 138688
-Time: 3893.280 ms (00:03.893)
-UPDATE 133191
-Time: 5475.902 ms (00:05.476)
+Time: 2306.893 ms (00:02.307)
+UPDATE 133099
+Time: 6280.889 ms (00:06.281)
+UPDATE 138028
+Time: 5705.827 ms (00:05.706)
 INSERT 0 255612
-Time: 5052.130 ms (00:05.052)
+Time: 3355.086 ms (00:03.355)
 INSERT 0 126377
-Time: 2871.912 ms (00:02.872)
+Time: 1028.942 ms (00:01.029)
 INSERT 0 135882
-Time: 3195.611 ms (00:03.196)
+Time: 1266.587 ms (00:01.267)
 INSERT 0 494
-Time: 465.379 ms
+Time: 57.137 ms
 INSERT 0 864
-Time: 1208.765 ms (00:01.209)
+Time: 207.138 ms
 INSERT 0 288
-Time: 1519.277 ms (00:01.519)
+Time: 280.976 ms
 INSERT 0 555
-Time: 2975.587 ms (00:02.976)
+Time: 1149.672 ms (00:01.150)
 INSERT 0 1
-Time: 71.954 ms
+Time: 15.679 ms
 ANALYZE
-Time: 9.719 ms
+Time: 4.256 ms
 ANALYZE
-Time: 128.440 ms
+Time: 74.549 ms
 ANALYZE
-Time: 5.533 ms
+Time: 4.342 ms
 ANALYZE
-Time: 6.571 ms
+Time: 3.287 ms
 ANALYZE
-Time: 7.044 ms
+Time: 3.277 ms
 ANALYZE
-Time: 268.117 ms
+Time: 158.137 ms
 ANALYZE
-Time: 166.720 ms
+Time: 99.742 ms
 ANALYZE
-Time: 155.025 ms
+Time: 83.618 ms
 ANALYZE
-Time: 201.932 ms
+Time: 109.861 ms
 ANALYZE
-Time: 4.887 ms
+Time: 4.350 ms
 ANALYZE
-Time: 5.600 ms
+Time: 4.454 ms
 ANALYZE
-Time: 5.348 ms
+Time: 3.899 ms
 ANALYZE
-Time: 6.039 ms
+Time: 4.127 ms
 validation: 0|
 # Data health: healthtech
 
-Checked at 2026-12-02T03:33:40Z against schema `reporting_build`.
+Checked at 2026-12-02T11:23:16Z against schema `reporting_build`.
 This is the build that becomes live when the refresh commits.
 
 | Check | Category | Value | Status | Note |
@@ -130,4 +132,4 @@ ALTER SCHEMA
 GRANT
 GRANT
 COMMIT
-== refresh healthtech finished 2026-12-02T03:33:41Z
+== refresh healthtech finished 2026-12-02T11:23:16Z
