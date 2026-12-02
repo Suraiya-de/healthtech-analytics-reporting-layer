@@ -18,6 +18,12 @@ role with `SELECT` on `clinical` and ownership of `reporting`. No analyst gets
 
 ## Alternatives considered
 
+- **Add indexes to the clinical tables and keep querying them.** This is the
+  proposal half the team favours. It would cut the scan cost of the four
+  queries, but the read load that made the DBA block analyst access would
+  remain, every index slows clinical writes, and the brief forbids touching the
+  clinical database. It also provides none of the monthly summaries and leaves
+  the readmission report as a self-join over every discharge.
 - **Separate database in the same instance.** Stronger isolation between the two
   schemas, but dimensions would have to be copied across a database boundary,
   and every refresh needs a dump or foreign data wrapper. The isolation is not
