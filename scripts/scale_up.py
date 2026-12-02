@@ -33,8 +33,13 @@ ID_OFFSETS = {
 # Children must move their encounter_id by the parent's offset, not their own,
 # or every copy after the first points at an encounter that does not exist and
 # the scaled extract gains orphans the source never had.
-ENCOUNTER_OFFSET = 20_000_000
+ENCOUNTER_OFFSET = ID_OFFSETS["encounters"]
 DIMENSIONS = ("specialties", "departments", "providers", "patients")
+
+
+def count_data_rows(path: pathlib.Path) -> int:
+    with path.open(encoding="utf-8") as fh:
+        return sum(1 for _ in fh) - 1
 
 
 def shift_row(
@@ -43,6 +48,7 @@ def shift_row(
     shifted = list(row)
     if shifted[0]:
         shifted[0] = str(int(shifted[0]) + own_shift)
+    # Index 0 means the row is an encounter: its own id was shifted above.
     if encounter_index is not None and encounter_index != 0 and shifted[encounter_index]:
         shifted[encounter_index] = str(int(shifted[encounter_index]) + encounter_shift)
     return shifted
@@ -83,7 +89,7 @@ def main() -> int:
     written = {}
     for table in DIMENSIONS:
         shutil.copyfile(SOURCE_DIR / f"{table}.csv", data_out / f"{table}.csv")
-        written[table] = sum(1 for _ in (data_out / f"{table}.csv").open(encoding="utf-8")) - 1
+        written[table] = count_data_rows(data_out / f"{table}.csv")
 
     for table, offset in ID_OFFSETS.items():
         written[table] = grow(SOURCE_DIR / f"{table}.csv", data_out / f"{table}.csv", args.factor, offset)

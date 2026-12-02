@@ -39,7 +39,7 @@ def read_env() -> dict[str, str]:
     return env
 
 
-def docker(env: dict[str, str], *args: str, stdin: str | None = None) -> subprocess.CompletedProcess:
+def docker(*args: str, stdin: str | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(
         ["docker", "compose", "exec", "-T", "db", *args],
         cwd=ROOT,
@@ -51,7 +51,6 @@ def docker(env: dict[str, str], *args: str, stdin: str | None = None) -> subproc
 
 def psql(env: dict[str, str], database: str, script: str) -> subprocess.CompletedProcess:
     result = docker(
-        env,
         "psql",
         "-U", env["POSTGRES_USER"],
         "-d", database,
@@ -72,7 +71,7 @@ def restart_database(env: dict[str, str]) -> None:
     subprocess.run(["docker", "compose", "restart", "db"], cwd=ROOT, check=True, capture_output=True)
     deadline = time.time() + 120
     while time.time() < deadline:
-        probe = docker(env, "pg_isready", "-U", env["POSTGRES_USER"], "-d", env["POSTGRES_DB"])
+        probe = docker("pg_isready", "-U", env["POSTGRES_USER"], "-d", env["POSTGRES_DB"])
         if probe.returncode == 0:
             return
         time.sleep(1)
