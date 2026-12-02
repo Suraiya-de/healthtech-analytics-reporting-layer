@@ -1,0 +1,49 @@
+# ADR-002: A reporting schema in the same instance, not a second database
+
+**Status:** Accepted (client decision, Phase 0)
+
+## Context
+
+The brief allows a separate schema or a separate database on existing
+infrastructure, and requires that the clinical database is never touched. The
+clinical system already suffers when analysts query it, which is why the DBA
+blocks access during the day.
+
+## Decision
+
+One new schema, `reporting`, in the same PostgreSQL instance. A dedicated role
+`reporting_reader` gets `SELECT` on `reporting` only. The refresh job runs as a
+role with `SELECT` on `clinical` and ownership of `reporting`. No analyst gets
+`SELECT` on `clinical` at all.
+
+## Alternatives considered
+
+- **Separate database in the same instance.** Stronger isolation between the two
+  schemas, but dimensions would have to be copied across a database boundary,
+  and every refresh needs a dump or foreign data wrapper. The isolation is not
+  needed: schema permissions already prevent writes, and the reports only read.
+- **Separate instance.** Best isolation and the only option that protects the
+  clinical server from reporting memory and CPU use. Costs a second server to
+  run, back up and monitor, which the brief rules out ("no new products this
+  year").
+- **Materialised views over `clinical`.** No copy of data, but every refresh
+  reads the clinical tables in place, and an index on a materialised view still
+  competes with bedside systems for I/O.
+
+## Consequences
+
+Good: analysts query a schema they cannot write to, the clinical schema is only
+read during refresh, and one `GRANT` enforces the boundary. Bad: the reporting
+job and clinical workload share one instance, so a heavy refresh still costs
+I/O; scheduling at night and keeping refresh reads sequential limits that.
+
+## Cost if we are wrong
+
+If refresh load disturbs the clinical system, the layer moves to its own
+instance with the same DDL and no redesign. The schema boundary makes that move
+mechanical.
+
+## What would make us revisit
+
+Measured refresh I/O affecting clinical response times, or a compliance rule
+that forbids co-location.
