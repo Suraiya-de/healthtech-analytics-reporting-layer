@@ -75,3 +75,15 @@ report.
 
 Refresh duration approaching the maintenance window, or a source change that
 provides reliable change timestamps.
+
+## Amendment (Phase 4): question 2 joins the pre-computed set
+
+Decision 4b left question 2 live. Measured at 555k encounters it took 2,094 ms
+of server time, with the plan spilling 34 MB to disk per worker; at 1.66M it
+would be roughly 7 s against a 2 s budget. Deduplicating pairs first was slower
+(2,762 ms), and deduplicating each side first slower again (2,841 ms).
+
+The original argument against pre-computing pairs was that it would hide the
+Phase 2 data warning and fix the top-N. Both points were wrong: the warning is
+carried by the report, and the top-N was already fixed at 25. `agg_diagnosis_procedure`
+is now built at refresh and question 2 reads it. Client decision, Phase 4.

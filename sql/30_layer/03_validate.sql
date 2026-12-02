@@ -73,6 +73,15 @@ checks AS (
         (SELECT round(coalesce(sum(charge_amount), 0), 2) FROM :sch.agg_specialty_month_revenue)
     UNION ALL
     SELECT
+        'pair summary encounter total',
+        (SELECT count(*) FROM (
+            SELECT DISTINCT dg.encounter_key, dg.icd10_code, pr.cpt_code
+            FROM :sch.fact_diagnosis AS dg
+            JOIN :sch.fact_procedure AS pr ON pr.encounter_key = dg.encounter_key
+        ) AS distinct_pairs),
+        (SELECT coalesce(sum(encounters), 0) FROM :sch.agg_diagnosis_procedure)
+    UNION ALL
+    SELECT
         'patient dimension rows',
         (SELECT count(*) + 1 FROM clinical.patients),
         (SELECT count(*) FROM :sch.dim_patient)

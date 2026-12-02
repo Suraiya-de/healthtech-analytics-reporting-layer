@@ -5,18 +5,14 @@
 -- carry no clinical signal. The report is built as the brief asks; any output
 -- shown to Dr. Mensah must carry this warning.
 SELECT
-    dg.icd10_code,
-    min(dg.icd10_description) AS icd10_description,
-    pr.cpt_code,
-    min(pr.cpt_description) AS cpt_description,
-    count(DISTINCT dg.encounter_key) AS encounters
-FROM reporting.fact_diagnosis AS dg
-JOIN reporting.fact_procedure AS pr ON pr.encounter_key = dg.encounter_key
-WHERE dg.icd10_code IS NOT NULL
-  AND pr.cpt_code IS NOT NULL
-GROUP BY
-    dg.icd10_code,
-    pr.cpt_code
+    icd10_code,
+    icd10_description,
+    cpt_code,
+    cpt_description,
+    encounters
+FROM reporting.agg_diagnosis_procedure
 ORDER BY
-    encounters DESC
+    encounters DESC,
+    icd10_code,
+    cpt_code
 LIMIT 25;

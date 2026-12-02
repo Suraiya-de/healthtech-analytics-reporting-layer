@@ -323,6 +323,26 @@ GROUP BY
     d.month_key,
     f.specialty_key;
 
+-- Pair counts are pre-computed because the live join cannot meet the 2 s
+-- budget at 3x scale: 2,094 ms at 555k encounters, roughly 7 s at 1.66M, and
+-- the plan spills to disk. See the amendment in ADR-004.
+INSERT INTO :sch.agg_diagnosis_procedure (
+    icd10_code, cpt_code, icd10_description, cpt_description, encounters
+)
+SELECT
+    dg.icd10_code,
+    pr.cpt_code,
+    min(dg.icd10_description),
+    min(pr.cpt_description),
+    count(DISTINCT dg.encounter_key)
+FROM :sch.fact_diagnosis AS dg
+JOIN :sch.fact_procedure AS pr ON pr.encounter_key = dg.encounter_key
+WHERE dg.icd10_code IS NOT NULL
+  AND pr.cpt_code IS NOT NULL
+GROUP BY
+    dg.icd10_code,
+    pr.cpt_code;
+
 ANALYZE :sch.dim_date;
 ANALYZE :sch.dim_patient;
 ANALYZE :sch.dim_provider;
@@ -335,3 +355,4 @@ ANALYZE :sch.fact_billing;
 ANALYZE :sch.dim_provider_department;
 ANALYZE :sch.agg_specialty_month;
 ANALYZE :sch.agg_specialty_month_revenue;
+ANALYZE :sch.agg_diagnosis_procedure;

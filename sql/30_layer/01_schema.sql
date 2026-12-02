@@ -126,6 +126,15 @@ CREATE TABLE :sch.agg_specialty_month_revenue (
     PRIMARY KEY (month_key, specialty_key)
 );
 
+CREATE TABLE :sch.agg_diagnosis_procedure (
+    icd10_code        text NOT NULL,
+    cpt_code          text NOT NULL,
+    icd10_description text,
+    cpt_description   text,
+    encounters        bigint NOT NULL,
+    PRIMARY KEY (icd10_code, cpt_code)
+);
+
 CREATE INDEX fact_encounter_patient_idx ON :sch.fact_encounter (patient_key);
 CREATE INDEX fact_encounter_specialty_idx ON :sch.fact_encounter (specialty_key);
 CREATE INDEX fact_encounter_admission_idx ON :sch.fact_encounter (admission_date_key);
