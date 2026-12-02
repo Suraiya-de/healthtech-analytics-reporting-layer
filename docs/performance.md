@@ -2,21 +2,28 @@
 
 Same queries, same data, same machine, before and after the reporting layer.
 Every number below is in milliseconds and comes from a file in
-`results/measurements/`.
+`results/measurements/`. All of them come from the run of
+`./run_all.sh --measure` on 2 December 2026.
 
 ## Method
 
 - `scripts/measure.py`: one **cold** run immediately after restarting the
   database container, so PostgreSQL starts with empty shared buffers, then five
-  **warm** runs in one session. The table reports the median of the five.
+  **warm** runs in one session. The tables report the median of the five.
+- The brief asks for the program's shared measurement template. It was not in
+  the bundle, so `measure.py` is my own implementation of the method the brief
+  describes (README, "What was provided and what I wrote").
 - Timings are client-side `psql \timing`, so they include the small cost of
   `docker compose exec`.
 - Two scales: 4× (554,752 encounters, the brief's "half a million") and 12×
-  (1,664,256 encounters, three times that factor).
-- The source queries were re-measured after the container's shared memory was
-  raised to 512 MB, so before and after run under identical settings. The
-  earlier set (`results/measurements/factor_4.csv`, `factor_12.csv`) was taken
-  before that change and is superseded.
+  (1,664,256 encounters, three times that factor). Factor 4 as the default is my
+  choice, because the brief's generator was not supplied.
+- `EXPLAIN (ANALYZE, BUFFERS)` plans for every query: `results/scaled/` for the
+  source, `results/layer/` for the layer, `results/alternatives/` for the live
+  pair join.
+- `factor_1.csv`, `factor_4.csv` and `factor_12.csv` are an earlier source-only
+  set, taken before the container's shared memory was raised to 512 MB. They
+  are superseded and kept only as history.
 
 ## Environment
 
@@ -27,34 +34,50 @@ Every number below is in milliseconds and comes from a file in
 
 ## At 554,752 encounters
 
-| Question | Source cold | Source warm | Layer cold | Layer warm | Speed-up |
+| Question | Source cold | Source warm | Layer cold | Layer warm | Speed-up (warm) |
 |---|---|---|---|---|---|
-| Busy by specialty | 1,649.4 | 1,688.1 | 5.3 | 3.4 | 496× |
-| Diagnosis and procedure pairs | 2,600.7 | 2,579.0 | 2.6 | 0.7 | 3,684× |
-| Readmissions by specialty | 2,162.2 | 2,250.0 | 321.0 | 240.8 | 9.3× |
-| Revenue by specialty | 1,936.0 | 1,781.2 | 6.3 | 2.4 | 742× |
+| Busy by specialty | 2,029.3 | 2,252.0 | 4.2 | 2.4 | 938× |
+| Diagnosis and procedure pairs | 2,836.2 | 2,306.4 | 2.1 | 0.5 | 4,613× |
+| Readmissions by specialty | 2,246.8 | 1,905.8 | 161.6 | 151.5 | 12.6× |
+| Revenue by specialty | 1,734.8 | 1,609.6 | 5.1 | 1.6 | 1,006× |
 
 Raw: `results/measurements/baseline_4x.csv`, `layer_4x.csv`.
 
 ## At 1,664,256 encounters
 
-| Question | Source cold | Source warm | Layer cold | Layer warm | Speed-up |
+| Question | Source cold | Source warm | Layer cold | Layer warm | Speed-up (warm) |
 |---|---|---|---|---|---|
-| Busy by specialty | 6,963.7 | 5,919.9 | 5.3 | 3.5 | 1,691× |
-| Diagnosis and procedure pairs | 9,204.8 | 8,660.6 | 2.6 | 0.9 | 9,623× |
-| Readmissions by specialty | 9,917.6 | 12,082.7 | 568.0 | 615.1 | 19.6× |
-| Revenue by specialty | 4,280.6 | 4,521.3 | 4.8 | 1.7 | 2,660× |
+| Busy by specialty | 6,131.5 | 5,182.0 | 4.4 | 2.6 | 1,993× |
+| Diagnosis and procedure pairs | 8,022.5 | 7,615.7 | 2.1 | 0.6 | 12,693× |
+| Readmissions by specialty | 8,012.5 | 8,247.2 | 405.5 | 413.5 | 19.9× |
+| Revenue by specialty | 3,266.7 | 3,301.8 | 3.3 | 1.4 | 2,358× |
 
 Raw: `results/measurements/baseline_12x.csv`, `layer_12x.csv`.
 
 ## Budget
 
-The provisional target is 2 seconds per report at 12×. The slowest measurement
-of any report, cold or warm, at that scale is readmissions at 615.1 ms, which is
-31% of the budget. The other three are under 6 ms.
+The provisional target is 2 seconds per report at 12×. The slowest layer report
+at that scale, cold or warm median, is readmissions at 413.5 ms, 21% of the
+budget. The other three are under 5 ms. The slowest single warm run of any
+layer report was 428.5 ms.
 
-The source queries miss the same budget at 12× by 2.3× to 6.0×, and two of the
-four (pairs and readmissions) already miss it at 4×.
+The source queries miss the budget at 12× by 1.7× to 4.1×. At 4× two of the four
+already miss it warm (busy by specialty and pairs), and three miss it cold.
+
+Readmissions is the one layer report that still reads the fact table rather than
+a summary: it counts two pre-computed flags across every discharge. That is
+why it grows from 151.5 ms to 413.5 ms as the data triples, while the summary
+reports stay flat.
+
+## Why question 2 reads a summary
+
+The pair report first joined the diagnosis and procedure tables live
+(`sql/45_alternatives/02_pairs_live_join.sql`). Inside the layer it measured
+2,531.7 ms warm at 4× and 7,024.2 ms at 12×, 3.5 times the budget, with each
+worker's sort spilling to disk: 32 to 35 MB at 4×, about 100 MB at 12×
+(`results/measurements/pairs_live_join_*.csv`,
+`results/alternatives/factor_*/02_pairs_live_join.explain.txt`). Pre-computing
+the pairs at refresh brought it to 0.6 ms. See the ADR-004 amendment.
 
 ## Refresh cost
 
@@ -62,23 +85,24 @@ The nightly rebuild is the price of those numbers:
 
 | Scale | Refresh duration |
 |---|---|
-| 554,752 encounters | 88 s |
-| 1,664,256 encounters | 4 min 10 s |
+| 138,688 encounters | 30 s |
+| 554,752 encounters | 1 min 35 s |
+| 1,664,256 encounters | 5 min 53 s |
 
-Logs: `results/refresh/healthtech_x4.log`, `healthtech_x12.log`. Most of the
-duration is loading 13 tables and computing three summaries plus the readmission
-flag; the swap itself is instantaneous.
+Durations are the start and finish stamps in `results/refresh/healthtech.log`,
+`healthtech_x4.log` and `healthtech_x12.log`. They include the validation and
+the health check that run before the swap; the swap itself is one rename.
 
 ## Reproducibility
 
-A fresh database (`healthtech_rebuild`) was created, loaded from the 4× CSVs
-through the provided `schema.sql` and our `sql/00_load_scaled.sql`, then
-refreshed. Validation passed (`0|`), and all four reports produced byte-identical
-output to the existing layer: 864, 25, 12 and 288 rows. Log:
-`results/refresh/healthtech_rebuild.log`.
+`./scripts/verify_rebuild.sh` creates an empty database, loads the 4× CSVs
+through the provided `schema.sql` and my `sql/00_load_scaled.sql`, refreshes it,
+and compares all four reports with `healthtech_x4`. Validation passed (`0|`) and
+all four reports were identical, then the database was dropped
+(`results/refresh/rebuild_check.txt`).
 
-There is no test script in the bundle, so no provided test could be run
-unmodified. That gap is recorded rather than substituted with our own tests.
+The whole build, `./run_all.sh --measure`, took 938 s (15 min 38 s) from a
+running container, including every measurement above.
 
 ## What these numbers do not show
 
@@ -88,6 +112,6 @@ unmodified. That gap is recorded rather than substituted with our own tests.
   will produce different absolute numbers, though the shape should hold.
 - The layer's figures depend on the nightly rebuild. Between refreshes, the
   reports are as fresh as the last rebuild, not as fresh as the clinical system.
-- Readmission timings vary more than the others between runs (9.9 s cold against
-  12.1 s warm at 12× on the source), because the plan uses parallel workers on a
-  join that spills.
+- The scaled data copies each visit, so growth adds visits per patient, not new
+  patients. A network that grows by adding patients would stress the patient
+  dimension more and the readmission lookups less.

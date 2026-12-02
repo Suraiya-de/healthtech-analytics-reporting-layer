@@ -45,8 +45,9 @@ three to five tables at once.
   The reporting layer currently compensates for that by validating every build
   against the source before going live. A document store would remove the
   remaining structure without adding any.
-- **It is already fast enough.** 0.003 to 0.62 seconds at three times today's
-  size, on default settings, against a two-second budget. A move would be paid
+- **It is already fast enough.** Under 0.01 to 0.41 seconds at three times
+  today's size, on default settings, against a two-second budget
+  (`docs/performance.md`). A move would be paid
   for in rewriting and re-validating, not in speed.
 - **Growth is 20% a year.** PostgreSQL is not close to struggling at this size;
   the current design was measured at 1.66 million visits, which is roughly next

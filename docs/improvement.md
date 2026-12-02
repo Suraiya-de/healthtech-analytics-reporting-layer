@@ -32,7 +32,7 @@ defects still listed rather than smoothed away.
 | Encounters carrying a department | PASS 58.6% | Department reporting shrank beyond its known limit |
 | Bills marked paid with nothing paid | PASS 16.7% | The status field drifted further from the amounts |
 | Negative bills | PASS 0.10% | Refunds grew beyond a rounding |
-| Hours since the build | PASS 0.1 | The layer is stale and reports would quote old data |
+| Hours since the build | PASS 0.2 (warns after 26) | The nightly refresh did not run and reports quote old data |
 | Encounters sourced from a missing patient or provider | INFO 1,340 | Inherited from the source, kept at key -1 |
 | Patients with an expired discharge and later visits | INFO 1,812 | Awaiting the source team's answer |
 | Procedure codes pairing with every diagnosis code | INFO 15 | Question 2 stays flagged |
@@ -47,25 +47,35 @@ Three statuses matter:
 
 ## Evidence it works
 
-**It blocks a bad build.** On its first run the monitor failed the refresh and
-the swap did not happen (`results/refresh/healthtech_x4.log`, exit 1). The check
-itself was wrong at that point, counting orphans inherited from the source as a
-build defect; that is now a separate INFO line and the real check asks whether a
-reference that exists in the source became unknown.
+Status values in the table are from `results/health/healthtech_x4.md`.
 
-**It catches an injected fault.** `sql/50_health/02_injected_fault_demo.sql`
-adds one bill that breaks the revenue identity, runs the checks with it present,
-and rolls the transaction back:
+**It blocks a bad build.** `scripts/demo_gate.sh` copies the live layer into a
+build, adds one bill that breaks the revenue identity, and makes the same call
+`refresh.sh` makes before its swap. Output, from
+`results/health/gate_demo_healthtech_x4.txt`:
 
 ```
-bills where charge is not paid plus written off plus outstanding | integrity | 1 rows | FAIL
-ROLLBACK
+| bills where charge is not paid plus written off plus outstanding | integrity | 1 rows | FAIL |  |
+**Overall: FAIL** — 10 pass, 0 warn, 1 fail, 3 info.
+health check exit code: 1
+RESULT: gate refused the build; live layer unchanged
 ```
 
-Nothing was left behind; the live layer is unchanged.
+The live layer's build time was the same before and after.
+
+**It catches a fault inside the live layer too.**
+`sql/50_health/02_injected_fault_demo.sql` adds the same broken bill inside a
+transaction, runs the checks, and rolls back. The check reports FAIL and nothing
+is left behind (`results/health/injected_fault_demo_healthtech_x4.txt`).
 
 **It passes on the real build,** at both scales: 11 pass, 0 warn, 0 fail, 3 info
 (`results/health/healthtech_x4.md`, `healthtech_x12.md`).
+
+During development the monitor also stopped a real refresh, because one check
+counted orphans inherited from the source as a build defect. That log was
+overwritten by later runs, so I do not offer it as evidence; the gate demo above
+is the reproducible proof. The check was split into the INFO line for inherited
+orphans and the integrity check for references the build lost.
 
 ## What it is worth
 
@@ -73,9 +83,9 @@ Nothing was left behind; the live layer is unchanged.
   announced by whoever noticed a strange number in a meeting.
 - The three known defects stay on the page every day. Nobody can hand Efua the
   numbers and call them clean without contradicting the page.
-- The checks that used to be run by hand, if at all, now run in **2.5 seconds at
-  555k visits and 8.3 seconds at 1.66M**, as part of a rebuild that already
-  happens.
+- The checks that used to be run by hand, if at all, now run in 2.9 seconds at
+  555k visits and 8.8 seconds at 1.66M (`results/health/monitor_timing.txt`),
+  inside a rebuild that already happens.
 
 ## Limits
 
@@ -90,5 +100,7 @@ Nothing was left behind; the live layer is unchanged.
 ```bash
 ./scripts/healthcheck.sh healthtech_x4      # live layer
 ./scripts/refresh.sh healthtech_x4          # rebuild, checked before it swaps
-psql -v sch=reporting -f sql/50_health/02_injected_fault_demo.sql   # fault demo
+./scripts/demo_gate.sh healthtech_x4        # a broken build is refused
+MSYS2_ARG_CONV_EXCL='*' docker compose exec -T db psql -U healthtech -d healthtech_x4 \
+    -v sch=reporting -f /lab/sql/50_health/02_injected_fault_demo.sql
 ```
