@@ -1,0 +1,31 @@
+Timing is on.
+ icd10_code |                       icd10_description                       | cpt_code |                            cpt_description                            | encounters 
+------------+---------------------------------------------------------------+----------+-----------------------------------------------------------------------+------------
+ C50.911    | Malignant neoplasm of unspecified site of right female breast | 96413    | Chemotherapy administration, intravenous infusion                     |      18816
+ I10        | Essential (primary) hypertension                              | 99213    | Office/outpatient visit, established patient, low complexity          |      10356
+ N39.0      | Urinary tract infection, site not specified                   | 99213    | Office/outpatient visit, established patient, low complexity          |      10080
+ O80        | Encounter for full-term uncomplicated delivery                | 90837    | Psychotherapy, 60 minutes                                             |      10056
+ I10        | Essential (primary) hypertension                              | 90471    | Immunisation administration                                           |      10020
+ A09        | Infectious gastroenteritis and colitis                        | 96413    | Chemotherapy administration, intravenous infusion                     |       9816
+ I10        | Essential (primary) hypertension                              | 90837    | Psychotherapy, 60 minutes                                             |       9720
+ I10        | Essential (primary) hypertension                              | 27130    | Total hip arthroplasty                                                |       9708
+ O80        | Encounter for full-term uncomplicated delivery                | 85025    | Complete blood count with differential                                |       9624
+ I10        | Essential (primary) hypertension                              | 36415    | Collection of venous blood by venipuncture                            |       9612
+ I10        | Essential (primary) hypertension                              | 59400    | Routine obstetric care including antepartum care and vaginal delivery |       9600
+ I10        | Essential (primary) hypertension                              | 71046    | Radiologic examination, chest, 2 views                                |       9552
+ A09        | Infectious gastroenteritis and colitis                        | 36415    | Collection of venous blood by venipuncture                            |       9528
+ A09        | Infectious gastroenteritis and colitis                        | 27130    | Total hip arthroplasty                                                |       9528
+ A09        | Infectious gastroenteritis and colitis                        | 90837    | Psychotherapy, 60 minutes                                             |       9516
+ A09        | Infectious gastroenteritis and colitis                        | 71046    | Radiologic examination, chest, 2 views                                |       9504
+ I10        | Essential (primary) hypertension                              | 85025    | Complete blood count with differential                                |       9504
+ O80        | Encounter for full-term uncomplicated delivery                | 31500    | Intubation, endotracheal, emergency procedure                         |       9468
+ A09        | Infectious gastroenteritis and colitis                        | 93000    | Electrocardiogram, routine, with interpretation                       |       9444
+ A09        | Infectious gastroenteritis and colitis                        | 44970    | Laparoscopic appendectomy                                             |       9444
+ I10        | Essential (primary) hypertension                              | 99285    | Emergency department visit, high complexity                           |       9444
+ I10        | Essential (primary) hypertension                              | 44970    | Laparoscopic appendectomy                                             |       9444
+ I50.9      | Heart failure, unspecified                                    | 27130    | Total hip arthroplasty                                                |       9432
+ O80        | Encounter for full-term uncomplicated delivery                | 99285    | Emergency department visit, high complexity                           |       9420
+ I10        | Essential (primary) hypertension                              | 50590    | Lithotripsy, extracorporeal shock wave                                |       9396
+(25 rows)
+
+Time: 7485.112 ms (00:07.485)

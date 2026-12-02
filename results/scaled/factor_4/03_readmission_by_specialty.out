@@ -1,0 +1,18 @@
+Timing is on.
+       specialty_name       | discharges | readmissions_30d | readmission_rate_pct 
+----------------------------+------------+------------------+----------------------
+ Oncology                   |      61840 |            16644 |                 26.9
+ General Surgery            |      29924 |             7452 |                 24.9
+ Cardiology                 |      36236 |             8764 |                 24.2
+ General Medicine           |      64920 |            15668 |                 24.1
+ Paediatrics                |      52908 |            12688 |                 24.0
+ Pulmonology                |      47772 |            11432 |                 23.9
+ Psychiatry                 |      44772 |            10620 |                 23.7
+ Emergency Medicine         |      48080 |            11304 |                 23.5
+ Neurology                  |      36400 |             8536 |                 23.5
+ Obstetrics and Gynaecology |      38924 |             9160 |                 23.5
+ Orthopaedics               |      42424 |             9920 |                 23.4
+ Nephrology                 |      48292 |            11248 |                 23.3
+(12 rows)
+
+Time: 2625.670 ms (00:02.626)

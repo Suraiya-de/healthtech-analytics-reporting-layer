@@ -1,0 +1,30 @@
+                                                                    QUERY PLAN                                                                     
+---------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=304903.61..330327.35 rows=26280 width=44) (actual time=5514.171..6532.471 rows=864 loops=1)
+   Group Key: ((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date), s.specialty_name, e.visit_type
+   Buffers: shared hit=618 read=17648, temp read=18442 written=18476
+   ->  Sort  (cost=304903.61..309064.25 rows=1664256 width=32) (actual time=5513.665..6200.192 rows=1664256 loops=1)
+         Sort Key: ((date_trunc('month'::text, (e.admission_date)::timestamp with time zone))::date), s.specialty_name, e.visit_type, e.patient_id
+         Sort Method: external merge  Disk: 73776kB
+         Buffers: shared hit=618 read=17648, temp read=18442 written=18476
+         ->  Hash Join  (cost=1.27..53293.33 rows=1664256 width=32) (actual time=15.656..1066.289 rows=1664256 loops=1)
+               Hash Cond: (e.specialty_id = s.specialty_id)
+               Buffers: shared hit=609 read=17648
+               ->  Seq Scan on encounters e  (cost=0.00..34898.56 rows=1664256 width=22) (actual time=15.605..280.063 rows=1664256 loops=1)
+                     Filter: (admission_date IS NOT NULL)
+                     Buffers: shared hit=608 read=17648
+               ->  Hash  (cost=1.12..1.12 rows=12 width=18) (actual time=0.025..0.026 rows=12 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on specialties s  (cost=0.00..1.12 rows=12 width=18) (actual time=0.017..0.019 rows=12 loops=1)
+                           Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=138
+ Planning Time: 0.456 ms
+ JIT:
+   Functions: 18
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 1.065 ms, Inlining 0.000 ms, Optimization 0.544 ms, Emission 15.025 ms, Total 16.635 ms
+ Execution Time: 6558.684 ms
+(26 rows)
+
