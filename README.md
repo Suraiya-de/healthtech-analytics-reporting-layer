@@ -1,71 +1,89 @@
-# HealthTech Analytics Reporting Layer
+# HealthTech Analytics reporting layer
 
-A PostgreSQL-based healthcare analytics project focused on building a separate reporting layer for clinical data.
+Working repository for the HealthTech Analytics engagement: measure how the
+clinical schema performs on the four leadership questions, then build a
+reporting layer beside it that answers them inside the latency budget.
 
-## Project Overview
+Two data scales are in play. The sample extract holds 138,688 encounters. The
+generator grows it to 554,752 (the brief's "half a million") and to 1,664,256
+(three times that) so timings show the pain and the headroom.
 
-This project explores how to transform an existing clinical database into a reporting system that supports faster and more reliable healthcare analytics.
+## Provenance
 
-The work involves investigating the source database, identifying data-quality and performance challenges, designing a dimensional reporting model, implementing data-loading processes, and evaluating query performance.
+Instructor-provided, read-only, never edited: `M04_Resources/schema.sql`,
+`M04_Resources/load.sql`, `M04_Resources/data/*.csv`.
 
-The reporting layer will support four key analytical requirements:
+Written for this engagement: `docker-compose.yml`, `.env.example`,
+`scripts/scale_up.py`, `scripts/measure.py`, `scripts/load_scaled.sh`,
+`scripts/run_baseline.sh`, `sql/00_load_scaled.sql`, `sql/10_baseline/*.sql`,
+this README. The scaling generator and the timing harness are ours, not the
+program's; the brief named both but neither was in the bundle.
 
-1. Monthly encounter volumes and distinct patient counts by specialty and visit type.
-2. Diagnosis and procedure combinations.
-3. Thirty-day readmission rates by specialty.
-4. Monthly revenue by specialty.
+## Quick start
 
-## Objectives
+Prerequisites: Docker with Compose, Python 3.10+. No host PostgreSQL client is
+needed; every command runs `psql` inside the container.
 
-- Analyse the structure and quality of the source clinical database.
-- Design a reporting data model using dimensional modelling principles.
-- Implement a PostgreSQL reporting layer.
-- Develop reliable and repeatable data-loading processes.
-- Track historical provider department changes using Slowly Changing Dimensions.
-- Evaluate query performance and indexing strategies.
-- Compare relational and NoSQL storage approaches.
-- Document technical decisions and communicate findings clearly.
+Copy `.env.example` to `.env` and set `POSTGRES_PASSWORD`. `.env` is excluded
+from git.
 
-## Technologies
+```bash
+docker compose up -d --wait
 
-- PostgreSQL 16
-- Docker and Docker Compose
-- SQL
-- Python 3.9+
-- pandas
-- Git and GitHub
+# Load the provided extract unmodified.
+docker compose exec -T -w /lab/M04_Resources db psql -U healthtech -d healthtech -v ON_ERROR_STOP=1 -f schema.sql
+docker compose exec -T -w /lab/M04_Resources db psql -U healthtech -d healthtech -v ON_ERROR_STOP=1 -f load.sql
 
-## Repository Structure
-
-```text
-docs/        Project documentation and findings
-diagrams/    Source and reporting database diagrams
-sql/         SQL scripts and queries
-src/         ETL and supporting Python code
-tests/       Validation and testing
-reports/     Performance and data-quality reports
-scripts/     Helper scripts
-data/        Local data storage (excluded from Git)
+# Baseline answers and plans against the clinical schema as-is.
+./scripts/run_baseline.sh
 ```
 
-## Project Status
+Scaled runs:
 
-**Status:** Preparation
+```bash
+python scripts/scale_up.py --factor 4 --out scaled/factor_4
+./scripts/load_scaled.sh 4
+./scripts/run_baseline.sh healthtech_x4 results/scaled/factor_4
+python scripts/measure.py --label factor_4 --database healthtech_x4 --runs 5
+```
 
-The development environment and repository structure are being prepared. The supplied lab resources and clinical dataset will be added locally when received from the instructor.
+`scaled/` is generated and gitignored. Regenerate it with `scale_up.py`.
 
-## Data Protection
+## Repo map
 
-Clinical source data, processed datasets, passwords, environment files and other sensitive information must not be committed to this repository.
+```
+docker-compose.yml            PostgreSQL 16; given resources mounted read-only
+.env.example                  connection settings, no secrets
+scripts/scale_up.py           grows the extract by copying encounters and children
+scripts/load_scaled.sh        creates healthtech_x<N> and loads a scaled extract
+scripts/run_baseline.sh       runs the four queries, saves results and plans
+scripts/measure.py            one cold run plus median of five warm runs
+sql/00_load_scaled.sql        our load script for scaled data
+sql/10_baseline/*.sql         the four questions against clinical.*
+results/baseline/             sample-scale outputs and plans
+results/scaled/               scaled outputs and plans
+results/measurements/         timing CSVs and recorded environment
+```
 
-The original clinical database will be treated as a read-only source. Reporting structures and transformations will be developed separately.
+## Baseline timings
 
-## Getting Started
+Milliseconds, client-side `psql \timing`, median of five warm runs and one cold
+run after restarting the database instance.
 
-The project uses Docker Compose to run PostgreSQL locally.
+| Question | 1× warm | 4× warm | 12× warm | 12× cold |
+|---|---|---|---|---|
+| Busy by specialty | 412 | 2,187 | 6,954 | 8,112 |
+| Diagnosis/procedure pairs | 1,193 | 2,822 | 10,441 | 9,856 |
+| Readmissions by specialty | 500 | 2,544 | 9,407 | 10,313 |
+| Revenue by specialty | 534 | 1,978 | 5,940 | 6,608 |
 
-Setup instructions will be added after the official lab bundle is received and its configuration has been reviewed.
+Raw: `results/measurements/factor_1.csv`, `factor_4.csv`, `factor_12.csv`,
+machine and settings in `results/measurements/environment.txt`.
 
-## Learning and Documentation
+## Known limitations
 
-Project findings, architecture decisions, database diagrams, implementation notes and performance measurements will be documented throughout development.
+- Cold means PostgreSQL restarted with empty shared buffers; the host file cache
+  is not flushed, so the cold numbers are optimistic.
+- Timings include `docker compose exec` overhead, which is small but real.
+- One machine, default PostgreSQL settings; numbers compare before to after,
+  not to another host.
