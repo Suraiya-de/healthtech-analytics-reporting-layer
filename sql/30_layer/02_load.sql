@@ -343,6 +343,13 @@ GROUP BY
     dg.icd10_code,
     pr.cpt_code;
 
+INSERT INTO :sch.refresh_metadata (refreshed_at, source_database, encounters, patients)
+SELECT
+    now(),
+    current_database(),
+    (SELECT count(*) FROM :sch.fact_encounter),
+    (SELECT count(*) FROM :sch.dim_patient);
+
 ANALYZE :sch.dim_date;
 ANALYZE :sch.dim_patient;
 ANALYZE :sch.dim_provider;

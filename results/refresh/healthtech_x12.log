@@ -1,8 +1,9 @@
-== refresh healthtech_x12 started 2026-12-02T02:41:03Z
+== refresh healthtech_x12 started 2026-12-02T03:11:31Z
 DO
-NOTICE:  schema "reporting_build" does not exist, skipping
 DROP SCHEMA
+NOTICE:  schema "reporting_build" does not exist, skipping
 CREATE SCHEMA
+CREATE TABLE
 CREATE TABLE
 CREATE TABLE
 CREATE TABLE
@@ -27,67 +28,105 @@ CREATE INDEX
 CREATE INDEX
 Timing is on.
 SET
-Time: 0.339 ms
+Time: 0.350 ms
 INSERT 0 812
-Time: 3840.284 ms (00:03.840)
+Time: 1122.242 ms (00:01.122)
 INSERT 0 13
-Time: 4.459 ms
+Time: 5.181 ms
 INSERT 0 34
-Time: 5.423 ms
+Time: 4.682 ms
 INSERT 0 40521
-Time: 183.585 ms
+Time: 208.216 ms
 INSERT 0 319
-Time: 5.779 ms
+Time: 7.231 ms
 INSERT 0 1664256
-Time: 26548.188 ms (00:26.548)
+Time: 29989.859 ms (00:29.990)
 UPDATE 1598292
-Time: 75585.396 ms (01:15.585)
+Time: 95433.375 ms (01:35.433)
 INSERT 0 3067344
-Time: 42958.364 ms (00:42.958)
+Time: 60012.058 ms (01:00.012)
 INSERT 0 1516524
-Time: 19123.123 ms (00:19.123)
+Time: 24526.238 ms (00:24.526)
 INSERT 0 1630584
-Time: 20110.536 ms (00:20.111)
+Time: 19577.896 ms (00:19.578)
 INSERT 0 494
-Time: 678.742 ms
+Time: 809.767 ms
 INSERT 0 864
-Time: 3466.887 ms (00:03.467)
+Time: 3561.962 ms (00:03.562)
 INSERT 0 288
-Time: 4046.160 ms (00:04.046)
+Time: 4056.709 ms (00:04.057)
 INSERT 0 555
-Time: 21928.766 ms (00:21.929)
+Time: 13632.671 ms (00:13.633)
+INSERT 0 1
+Time: 150.586 ms
 ANALYZE
-Time: 5.643 ms
+Time: 4.528 ms
 ANALYZE
-Time: 82.314 ms
+Time: 111.419 ms
 ANALYZE
-Time: 4.964 ms
+Time: 4.544 ms
 ANALYZE
-Time: 3.684 ms
+Time: 3.740 ms
 ANALYZE
-Time: 3.423 ms
+Time: 3.670 ms
 ANALYZE
-Time: 315.205 ms
+Time: 290.742 ms
 ANALYZE
-Time: 256.693 ms
+Time: 248.392 ms
 ANALYZE
-Time: 177.852 ms
+Time: 184.954 ms
 ANALYZE
-Time: 212.301 ms
+Time: 1205.003 ms (00:01.205)
 ANALYZE
-Time: 4.068 ms
+Time: 4.583 ms
 ANALYZE
-Time: 5.312 ms
+Time: 4.337 ms
 ANALYZE
-Time: 4.647 ms
+Time: 4.275 ms
 ANALYZE
-Time: 5.630 ms
+Time: 4.380 ms
 validation: 0|
+# Data health: healthtech_x12
+
+Checked at 2026-12-02T03:16:17Z against schema `reporting_build`.
+This is the build that becomes live when the refresh commits.
+
+| Check | Category | Value | Status | Note |
+|---|---|---|---|---|
+| encounters sourced from a missing patient or provider | source | 4020 rows | INFO | inherited from the source, kept at key -1 |
+| patients with an expired discharge and later visits | definitions | 1812 patients | INFO | awaiting the source team on what expired means |
+| procedure codes that pair with every diagnosis code | definitions | 15 codes | INFO | procedures unrelated to diagnoses; question 2 is flagged |
+| bill rows whose encounter is absent | integrity | 0 rows | PASS |  |
+| bills marked paid with nothing paid | money | 16.7 percent | PASS | known defect: status contradicts amounts |
+| bills where charge is not paid plus written off plus outstanding | integrity | 0 rows | PASS |  |
+| difference between summary encounters and fact rows | integrity | 0 rows | PASS |  |
+| eligible discharges with no readmission answer | completeness | 0 rows | PASS | every eligible discharge is true or false |
+| encounters carrying a department | coverage | 58.6 percent | PASS | department exists from 2025-07 only |
+| encounters whose patient or provider resolves but mapped to unknown | integrity | 0 rows | PASS | a reference that resolves in the source must never become unknown |
+| encounters with more than one bill after deduplication | integrity | 0 rows | PASS |  |
+| hours since the layer was built | freshness | 0.0 hours | PASS | the layer is as fresh as the last rebuild |
+| months covered by the layer | coverage | 24 months | PASS | the extract spans 24 months |
+| negative bills | money | 0.10 percent | PASS | treated as refunds |
+
+**Overall: PASS** — 11 pass, 0 warn, 0 fail, 3 info.
 BEGIN
-psql:/lab/sql/30_layer/04_swap.sql:7: NOTICE:  schema "reporting" does not exist, skipping
+psql:/lab/sql/30_layer/04_swap.sql:7: NOTICE:  drop cascades to 13 other objects
+DETAIL:  drop cascades to table reporting.dim_date
+drop cascades to table reporting.dim_specialty
+drop cascades to table reporting.dim_department
+drop cascades to table reporting.dim_patient
+drop cascades to table reporting.dim_provider
+drop cascades to table reporting.fact_encounter
+drop cascades to table reporting.fact_diagnosis
+drop cascades to table reporting.fact_procedure
+drop cascades to table reporting.fact_billing
+drop cascades to table reporting.dim_provider_department
+drop cascades to table reporting.agg_specialty_month
+drop cascades to table reporting.agg_specialty_month_revenue
+drop cascades to table reporting.agg_diagnosis_procedure
 DROP SCHEMA
 ALTER SCHEMA
 GRANT
 GRANT
 COMMIT
-== refresh healthtech_x12 finished 2026-12-02T02:45:13Z
+== refresh healthtech_x12 finished 2026-12-02T03:16:18Z

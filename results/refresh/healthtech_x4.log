@@ -1,8 +1,23 @@
-== refresh healthtech_x4 started 2026-12-02T02:39:29Z
+== refresh healthtech_x4 started 2026-12-02T03:09:39Z
 DO
-NOTICE:  schema "reporting_build" does not exist, skipping
+NOTICE:  drop cascades to 14 other objects
+DETAIL:  drop cascades to table reporting_build.dim_date
+drop cascades to table reporting_build.dim_specialty
+drop cascades to table reporting_build.dim_department
+drop cascades to table reporting_build.dim_patient
+drop cascades to table reporting_build.dim_provider
+drop cascades to table reporting_build.fact_encounter
+drop cascades to table reporting_build.fact_diagnosis
+drop cascades to table reporting_build.fact_procedure
+drop cascades to table reporting_build.fact_billing
+drop cascades to table reporting_build.dim_provider_department
+drop cascades to table reporting_build.agg_specialty_month
+drop cascades to table reporting_build.agg_specialty_month_revenue
+drop cascades to table reporting_build.agg_diagnosis_procedure
+drop cascades to table reporting_build.refresh_metadata
 DROP SCHEMA
 CREATE SCHEMA
+CREATE TABLE
 CREATE TABLE
 CREATE TABLE
 CREATE TABLE
@@ -27,64 +42,89 @@ CREATE INDEX
 CREATE INDEX
 Timing is on.
 SET
-Time: 0.408 ms
+Time: 0.211 ms
 INSERT 0 812
-Time: 493.712 ms
+Time: 217.961 ms
 INSERT 0 13
-Time: 4.234 ms
+Time: 3.705 ms
 INSERT 0 34
-Time: 4.602 ms
+Time: 3.782 ms
 INSERT 0 40521
-Time: 188.338 ms
+Time: 134.256 ms
 INSERT 0 319
-Time: 6.496 ms
+Time: 5.994 ms
 INSERT 0 554752
-Time: 11982.068 ms (00:11.982)
+Time: 8498.872 ms (00:08.499)
 UPDATE 532764
-Time: 19372.733 ms (00:19.373)
+Time: 19466.637 ms (00:19.467)
 INSERT 0 1022448
-Time: 14636.272 ms (00:14.636)
+Time: 13203.318 ms (00:13.203)
 INSERT 0 505508
-Time: 5848.263 ms (00:05.848)
+Time: 5424.040 ms (00:05.424)
 INSERT 0 543528
-Time: 7791.183 ms (00:07.791)
+Time: 7655.784 ms (00:07.656)
 INSERT 0 494
-Time: 315.196 ms
+Time: 225.505 ms
 INSERT 0 864
-Time: 1310.603 ms (00:01.311)
+Time: 1165.755 ms (00:01.166)
 INSERT 0 288
-Time: 1433.669 ms (00:01.434)
+Time: 1259.574 ms (00:01.260)
 INSERT 0 555
-Time: 6957.883 ms (00:06.958)
+Time: 7325.671 ms (00:07.326)
+INSERT 0 1
+Time: 82.457 ms
 ANALYZE
-Time: 5.709 ms
+Time: 4.865 ms
 ANALYZE
-Time: 86.575 ms
+Time: 94.456 ms
 ANALYZE
-Time: 7.738 ms
+Time: 5.155 ms
 ANALYZE
-Time: 4.039 ms
+Time: 4.132 ms
 ANALYZE
-Time: 3.892 ms
+Time: 4.106 ms
 ANALYZE
-Time: 229.920 ms
+Time: 257.732 ms
 ANALYZE
-Time: 173.522 ms
+Time: 177.394 ms
 ANALYZE
-Time: 137.266 ms
+Time: 136.565 ms
 ANALYZE
-Time: 186.312 ms
+Time: 210.474 ms
 ANALYZE
-Time: 4.100 ms
+Time: 4.361 ms
 ANALYZE
-Time: 4.926 ms
+Time: 5.354 ms
 ANALYZE
-Time: 4.212 ms
+Time: 5.203 ms
 ANALYZE
-Time: 5.683 ms
+Time: 5.615 ms
 validation: 0|
+# Data health: healthtech_x4
+
+Checked at 2026-12-02T03:11:08Z against schema `reporting_build`.
+This is the build that becomes live when the refresh commits.
+
+| Check | Category | Value | Status | Note |
+|---|---|---|---|---|
+| encounters sourced from a missing patient or provider | source | 1340 rows | INFO | inherited from the source, kept at key -1 |
+| patients with an expired discharge and later visits | definitions | 1812 patients | INFO | awaiting the source team on what expired means |
+| procedure codes that pair with every diagnosis code | definitions | 15 codes | INFO | procedures unrelated to diagnoses; question 2 is flagged |
+| bill rows whose encounter is absent | integrity | 0 rows | PASS |  |
+| bills marked paid with nothing paid | money | 16.7 percent | PASS | known defect: status contradicts amounts |
+| bills where charge is not paid plus written off plus outstanding | integrity | 0 rows | PASS |  |
+| difference between summary encounters and fact rows | integrity | 0 rows | PASS |  |
+| eligible discharges with no readmission answer | completeness | 0 rows | PASS | every eligible discharge is true or false |
+| encounters carrying a department | coverage | 58.6 percent | PASS | department exists from 2025-07 only |
+| encounters whose patient or provider resolves but mapped to unknown | integrity | 0 rows | PASS | a reference that resolves in the source must never become unknown |
+| encounters with more than one bill after deduplication | integrity | 0 rows | PASS |  |
+| hours since the layer was built | freshness | 0.0 hours | PASS | the layer is as fresh as the last rebuild |
+| months covered by the layer | coverage | 24 months | PASS | the extract spans 24 months |
+| negative bills | money | 0.10 percent | PASS | treated as refunds |
+
+**Overall: PASS** — 11 pass, 0 warn, 0 fail, 3 info.
 BEGIN
-psql:/lab/sql/30_layer/04_swap.sql:7: NOTICE:  drop cascades to 12 other objects
+psql:/lab/sql/30_layer/04_swap.sql:7: NOTICE:  drop cascades to 13 other objects
 DETAIL:  drop cascades to table reporting.dim_date
 drop cascades to table reporting.dim_specialty
 drop cascades to table reporting.dim_department
@@ -97,9 +137,10 @@ drop cascades to table reporting.fact_billing
 drop cascades to table reporting.dim_provider_department
 drop cascades to table reporting.agg_specialty_month
 drop cascades to table reporting.agg_specialty_month_revenue
+drop cascades to table reporting.agg_diagnosis_procedure
 DROP SCHEMA
 ALTER SCHEMA
 GRANT
 GRANT
 COMMIT
-== refresh healthtech_x4 finished 2026-12-02T02:40:57Z
+== refresh healthtech_x4 finished 2026-12-02T03:11:09Z

@@ -46,6 +46,11 @@ psql_run() {
         exit 1
     fi
 
+    if ! ./scripts/healthcheck.sh "$database" reporting_build; then
+        echo "health check failed: live layer left untouched"
+        exit 1
+    fi
+
     psql_run -f /lab/sql/30_layer/04_swap.sql
     echo "== refresh ${database} finished $(date -u +%FT%TZ)"
 } 2>&1 | tee "$log"

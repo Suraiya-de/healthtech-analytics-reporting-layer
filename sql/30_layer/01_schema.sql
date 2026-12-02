@@ -135,6 +135,13 @@ CREATE TABLE :sch.agg_diagnosis_procedure (
     PRIMARY KEY (icd10_code, cpt_code)
 );
 
+CREATE TABLE :sch.refresh_metadata (
+    refreshed_at    timestamptz NOT NULL,
+    source_database text NOT NULL,
+    encounters      bigint NOT NULL,
+    patients        bigint NOT NULL
+);
+
 CREATE INDEX fact_encounter_patient_idx ON :sch.fact_encounter (patient_key);
 CREATE INDEX fact_encounter_specialty_idx ON :sch.fact_encounter (specialty_key);
 CREATE INDEX fact_encounter_admission_idx ON :sch.fact_encounter (admission_date_key);
