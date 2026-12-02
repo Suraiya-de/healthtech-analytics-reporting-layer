@@ -72,7 +72,8 @@ LEFT JOIN :sch.dim_specialty AS s ON s.specialty_key = p.specialty_id;
 INSERT INTO :sch.fact_encounter (
     encounter_key, encounter_id, patient_key, provider_key, department_key, specialty_key,
     admission_date_key, discharge_date_key, visit_type, admission_source,
-    discharge_disposition, length_of_stay_days, is_open, is_readmission_30d
+    discharge_disposition, length_of_stay_days, is_open, is_readmission_30d,
+    is_return_30d_literal
 )
 SELECT
     e.encounter_id,
@@ -88,6 +89,7 @@ SELECT
     e.discharge_disposition,
     CASE WHEN e.discharge_date IS NOT NULL THEN e.discharge_date - e.admission_date END,
     e.discharge_date IS NULL,
+    NULL,
     NULL
 FROM clinical.encounters AS e
 LEFT JOIN :sch.dim_patient AS p ON p.patient_key = e.patient_id
@@ -96,46 +98,78 @@ LEFT JOIN :sch.dim_department AS dp ON dp.department_key = e.department_id
 LEFT JOIN :sch.dim_specialty AS sp ON sp.specialty_key = e.specialty_id
 WHERE e.admission_date IS NOT NULL;
 
--- Readmission per ADR-006: an unplanned inpatient or emergency return more
--- than 0 and at most 30 days after the discharge. Open and planned discharges
--- stay NULL, so they read as "not eligible" rather than as a zero.
+-- Readmission per ADR-006: the first inpatient or emergency visit after the
+-- discharge starts more than 0 and at most 30 days later. Open and planned
+-- discharges stay NULL, so they read as "not eligible" rather than as a zero.
+-- Encounters whose patient is missing from the source share key -1, so they
+-- are left out; otherwise unrelated people would readmit each other. The
+-- encounter itself is excluded because some source rows end before they
+-- start (finding 7), which would otherwise make a visit its own return.
+-- Date keys are YYYYMMDD integers, so they order the same way as the dates.
 WITH eligible AS (
     SELECT
-        f.encounter_key,
-        f.patient_key,
-        d.full_date AS discharge_date
-    FROM :sch.fact_encounter AS f
-    JOIN :sch.dim_date AS d ON d.date_key = f.discharge_date_key
-    WHERE NOT f.is_open
-      AND coalesce(f.discharge_disposition, '') <> 'planned_readmission'
-),
-acute_visits AS (
-    SELECT
-        f.encounter_key,
-        f.patient_key,
-        d.full_date AS admission_date
-    FROM :sch.fact_encounter AS f
-    JOIN :sch.dim_date AS d ON d.date_key = f.admission_date_key
-    WHERE f.visit_type IN ('inpatient', 'emergency')
+        encounter_key,
+        patient_key,
+        discharge_date_key
+    FROM :sch.fact_encounter
+    WHERE NOT is_open
+      AND patient_key <> -1
+      AND coalesce(discharge_disposition, '') <> 'planned_readmission'
 ),
 next_acute AS (
     SELECT
         e.encounter_key,
-        min(a.admission_date) AS next_admission
+        e.discharge_date_key,
+        (
+            SELECT min(later.admission_date_key)
+            FROM :sch.fact_encounter AS later
+            WHERE later.patient_key = e.patient_key
+              AND later.encounter_key <> e.encounter_key
+              AND later.admission_date_key > e.discharge_date_key
+              AND later.visit_type IN ('inpatient', 'emergency')
+        ) AS next_admission_key
     FROM eligible AS e
-    JOIN acute_visits AS a
-        ON a.patient_key = e.patient_key
-       AND a.admission_date > e.discharge_date
-    GROUP BY
-        e.encounter_key
 )
 -- Every eligible discharge gets a value: false where no acute return follows,
 -- so "not readmitted" and "not eligible" stay distinguishable.
 UPDATE :sch.fact_encounter AS f
-SET is_readmission_30d = coalesce((n.next_admission - e.discharge_date) <= 30, false)
-FROM eligible AS e
-LEFT JOIN next_acute AS n ON n.encounter_key = e.encounter_key
-WHERE f.encounter_key = e.encounter_key;
+SET is_readmission_30d = coalesce(next_day.full_date - discharge_day.full_date <= 30, false)
+FROM next_acute AS n
+JOIN :sch.dim_date AS discharge_day ON discharge_day.date_key = n.discharge_date_key
+LEFT JOIN :sch.dim_date AS next_day ON next_day.date_key = n.next_admission_key
+WHERE f.encounter_key = n.encounter_key;
+
+-- The brief's literal wording, kept as a sensitivity line beside the rule
+-- above (ADR-006): any later visit of any type, 1 to 30 days after any closed
+-- discharge, planned or not. Matches sql/20_diagnosis/08_consistency.sql.
+WITH closed_discharges AS (
+    SELECT
+        encounter_key,
+        patient_key,
+        discharge_date_key
+    FROM :sch.fact_encounter
+    WHERE NOT is_open
+      AND patient_key <> -1
+),
+next_visit AS (
+    SELECT
+        c.encounter_key,
+        c.discharge_date_key,
+        (
+            SELECT min(later.admission_date_key)
+            FROM :sch.fact_encounter AS later
+            WHERE later.patient_key = c.patient_key
+              AND later.encounter_key <> c.encounter_key
+              AND later.admission_date_key > c.discharge_date_key
+        ) AS next_admission_key
+    FROM closed_discharges AS c
+)
+UPDATE :sch.fact_encounter AS f
+SET is_return_30d_literal = coalesce(next_day.full_date - discharge_day.full_date <= 30, false)
+FROM next_visit AS n
+JOIN :sch.dim_date AS discharge_day ON discharge_day.date_key = n.discharge_date_key
+LEFT JOIN :sch.dim_date AS next_day ON next_day.date_key = n.next_admission_key
+WHERE f.encounter_key = n.encounter_key;
 
 INSERT INTO :sch.fact_diagnosis (
     diagnosis_key, encounter_key, icd10_code, icd10_description, is_primary, diagnosed_date_key
@@ -323,9 +357,8 @@ GROUP BY
     d.month_key,
     f.specialty_key;
 
--- Pair counts are pre-computed because the live join cannot meet the 2 s
--- budget at 3x scale: 2,094 ms at 555k encounters, roughly 7 s at 1.66M, and
--- the plan spills to disk. See the amendment in ADR-004.
+-- Pair counts are pre-computed because the live join over the two bridges
+-- misses the 2 s budget at 3x scale. Measurements in the ADR-004 amendment.
 INSERT INTO :sch.agg_diagnosis_procedure (
     icd10_code, cpt_code, icd10_description, cpt_description, encounters
 )

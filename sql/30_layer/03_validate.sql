@@ -51,7 +51,9 @@ checks AS (
         'readmission flags on ineligible discharges',
         (SELECT count(*) FROM :sch.fact_encounter
           WHERE is_readmission_30d IS NOT NULL
-            AND (is_open OR coalesce(discharge_disposition, '') = 'planned_readmission')),
+            AND (is_open
+                 OR patient_key = -1
+                 OR coalesce(discharge_disposition, '') = 'planned_readmission')),
         0
     UNION ALL
     SELECT
@@ -59,7 +61,14 @@ checks AS (
         (SELECT count(*) FROM :sch.fact_encounter
           WHERE is_readmission_30d IS NULL
             AND NOT is_open
+            AND patient_key <> -1
             AND coalesce(discharge_disposition, '') <> 'planned_readmission'),
+        0
+    UNION ALL
+    SELECT
+        'literal return flag set exactly on closed discharges of known patients',
+        (SELECT count(*) FROM :sch.fact_encounter
+          WHERE (is_return_30d_literal IS NULL) <> (is_open OR patient_key = -1)),
         0
     UNION ALL
     SELECT

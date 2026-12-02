@@ -63,7 +63,8 @@ CREATE TABLE :sch.fact_encounter (
     discharge_disposition text,
     length_of_stay_days  integer,
     is_open              boolean NOT NULL,
-    is_readmission_30d   boolean
+    is_readmission_30d   boolean,
+    is_return_30d_literal boolean
 );
 
 CREATE TABLE :sch.fact_diagnosis (
@@ -142,7 +143,8 @@ CREATE TABLE :sch.refresh_metadata (
     patients        bigint NOT NULL
 );
 
-CREATE INDEX fact_encounter_patient_idx ON :sch.fact_encounter (patient_key);
+-- Serves the "next visit after this discharge" lookups in the readmission flags.
+CREATE INDEX fact_encounter_patient_admission_idx ON :sch.fact_encounter (patient_key, admission_date_key);
 CREATE INDEX fact_encounter_specialty_idx ON :sch.fact_encounter (specialty_key);
 CREATE INDEX fact_encounter_admission_idx ON :sch.fact_encounter (admission_date_key);
 CREATE INDEX fact_encounter_discharge_idx ON :sch.fact_encounter (discharge_date_key);

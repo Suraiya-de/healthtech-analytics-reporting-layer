@@ -51,6 +51,7 @@ WITH metrics AS (
     FROM :sch.fact_encounter
     WHERE is_readmission_30d IS NULL
       AND NOT is_open
+      AND patient_key <> -1
       AND coalesce(discharge_disposition, '') <> 'planned_readmission'
     UNION ALL
     SELECT
