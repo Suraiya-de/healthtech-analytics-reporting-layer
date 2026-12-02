@@ -1,7 +1,21 @@
-== refresh healthtech_x12 started 2026-12-02T03:11:31Z
+== refresh healthtech_x12 started 2026-12-02T03:35:41Z
 DO
+NOTICE:  drop cascades to 14 other objects
+DETAIL:  drop cascades to table reporting_build.dim_date
+drop cascades to table reporting_build.dim_specialty
+drop cascades to table reporting_build.dim_department
+drop cascades to table reporting_build.dim_patient
+drop cascades to table reporting_build.dim_provider
+drop cascades to table reporting_build.fact_encounter
+drop cascades to table reporting_build.fact_diagnosis
+drop cascades to table reporting_build.fact_procedure
+drop cascades to table reporting_build.fact_billing
+drop cascades to table reporting_build.dim_provider_department
+drop cascades to table reporting_build.agg_specialty_month
+drop cascades to table reporting_build.agg_specialty_month_revenue
+drop cascades to table reporting_build.agg_diagnosis_procedure
+drop cascades to table reporting_build.refresh_metadata
 DROP SCHEMA
-NOTICE:  schema "reporting_build" does not exist, skipping
 CREATE SCHEMA
 CREATE TABLE
 CREATE TABLE
@@ -28,67 +42,67 @@ CREATE INDEX
 CREATE INDEX
 Timing is on.
 SET
-Time: 0.350 ms
+Time: 0.234 ms
 INSERT 0 812
-Time: 1122.242 ms (00:01.122)
+Time: 1288.680 ms (00:01.289)
 INSERT 0 13
-Time: 5.181 ms
+Time: 4.993 ms
 INSERT 0 34
-Time: 4.682 ms
+Time: 4.229 ms
 INSERT 0 40521
-Time: 208.216 ms
+Time: 198.357 ms
 INSERT 0 319
-Time: 7.231 ms
+Time: 6.251 ms
 INSERT 0 1664256
-Time: 29989.859 ms (00:29.990)
+Time: 27033.491 ms (00:27.033)
 UPDATE 1598292
-Time: 95433.375 ms (01:35.433)
+Time: 72341.673 ms (01:12.342)
 INSERT 0 3067344
-Time: 60012.058 ms (01:00.012)
+Time: 42182.463 ms (00:42.182)
 INSERT 0 1516524
-Time: 24526.238 ms (00:24.526)
+Time: 17584.943 ms (00:17.585)
 INSERT 0 1630584
-Time: 19577.896 ms (00:19.578)
+Time: 25977.736 ms (00:25.978)
 INSERT 0 494
-Time: 809.767 ms
+Time: 950.226 ms
 INSERT 0 864
-Time: 3561.962 ms (00:03.562)
+Time: 6185.216 ms (00:06.185)
 INSERT 0 288
-Time: 4056.709 ms (00:04.057)
+Time: 4913.426 ms (00:04.913)
 INSERT 0 555
-Time: 13632.671 ms (00:13.633)
+Time: 16582.125 ms (00:16.582)
 INSERT 0 1
-Time: 150.586 ms
+Time: 126.002 ms
 ANALYZE
-Time: 4.528 ms
+Time: 4.886 ms
 ANALYZE
-Time: 111.419 ms
+Time: 81.884 ms
 ANALYZE
-Time: 4.544 ms
+Time: 4.922 ms
 ANALYZE
-Time: 3.740 ms
+Time: 3.838 ms
 ANALYZE
-Time: 3.670 ms
+Time: 3.625 ms
 ANALYZE
-Time: 290.742 ms
+Time: 339.390 ms
 ANALYZE
-Time: 248.392 ms
+Time: 360.700 ms
 ANALYZE
-Time: 184.954 ms
+Time: 221.617 ms
 ANALYZE
-Time: 1205.003 ms (00:01.205)
+Time: 257.332 ms
 ANALYZE
-Time: 4.583 ms
+Time: 4.374 ms
 ANALYZE
-Time: 4.337 ms
+Time: 5.140 ms
 ANALYZE
-Time: 4.275 ms
+Time: 5.215 ms
 ANALYZE
-Time: 4.380 ms
+Time: 5.527 ms
 validation: 0|
 # Data health: healthtech_x12
 
-Checked at 2026-12-02T03:16:17Z against schema `reporting_build`.
+Checked at 2026-12-02T03:40:02Z against schema `reporting_build`.
 This is the build that becomes live when the refresh commits.
 
 | Check | Category | Value | Status | Note |
@@ -110,7 +124,7 @@ This is the build that becomes live when the refresh commits.
 
 **Overall: PASS** — 11 pass, 0 warn, 0 fail, 3 info.
 BEGIN
-psql:/lab/sql/30_layer/04_swap.sql:7: NOTICE:  drop cascades to 13 other objects
+psql:/lab/sql/30_layer/04_swap.sql:7: NOTICE:  drop cascades to 14 other objects
 DETAIL:  drop cascades to table reporting.dim_date
 drop cascades to table reporting.dim_specialty
 drop cascades to table reporting.dim_department
@@ -124,9 +138,10 @@ drop cascades to table reporting.dim_provider_department
 drop cascades to table reporting.agg_specialty_month
 drop cascades to table reporting.agg_specialty_month_revenue
 drop cascades to table reporting.agg_diagnosis_procedure
+drop cascades to table reporting.refresh_metadata
 DROP SCHEMA
 ALTER SCHEMA
 GRANT
 GRANT
 COMMIT
-== refresh healthtech_x12 finished 2026-12-02T03:16:18Z
+== refresh healthtech_x12 finished 2026-12-02T03:40:03Z

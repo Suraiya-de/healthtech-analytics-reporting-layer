@@ -1,7 +1,7 @@
 # Data health: healthtech_x12
 
-Checked at 2026-12-02T03:16:37Z against schema `reporting`.
-This is the live layer.
+Checked at 2026-12-02T03:40:02Z against schema `reporting_build`.
+This is the build that becomes live when the refresh commits.
 
 | Check | Category | Value | Status | Note |
 |---|---|---|---|---|

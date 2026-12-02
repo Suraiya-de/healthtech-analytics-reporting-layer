@@ -61,12 +61,18 @@ sequenceDiagram
     participant Job as refresh.sh
     participant C as clinical (read-only)
     participant B as reporting_build
+    participant H as health checks
     participant R as reporting (live)
     Job->>C: SELECT dimensions and facts
     Job->>B: build tables, flags, summaries
     Job->>Job: validate row counts and rule totals
     alt validation passes
-        Job->>R: drop, rename build, re-grant, commit
+        Job->>H: 14 checks against the build
+        alt no FAIL
+            Job->>R: drop, rename build, re-grant, commit
+        else any FAIL
+            Job->>Job: keep yesterday's layer live
+        end
     else validation fails
         Job->>Job: roll back, keep yesterday's layer
     end

@@ -1,0 +1,133 @@
+== refresh healthtech started 2026-12-02T03:33:01Z
+DO
+NOTICE:  schema "reporting_build" does not exist, skipping
+DROP SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+Timing is on.
+SET
+Time: 0.278 ms
+INSERT 0 812
+Time: 139.487 ms
+INSERT 0 13
+Time: 4.912 ms
+INSERT 0 34
+Time: 4.569 ms
+INSERT 0 40521
+Time: 231.438 ms
+INSERT 0 319
+Time: 9.416 ms
+INSERT 0 138688
+Time: 3893.280 ms (00:03.893)
+UPDATE 133191
+Time: 5475.902 ms (00:05.476)
+INSERT 0 255612
+Time: 5052.130 ms (00:05.052)
+INSERT 0 126377
+Time: 2871.912 ms (00:02.872)
+INSERT 0 135882
+Time: 3195.611 ms (00:03.196)
+INSERT 0 494
+Time: 465.379 ms
+INSERT 0 864
+Time: 1208.765 ms (00:01.209)
+INSERT 0 288
+Time: 1519.277 ms (00:01.519)
+INSERT 0 555
+Time: 2975.587 ms (00:02.976)
+INSERT 0 1
+Time: 71.954 ms
+ANALYZE
+Time: 9.719 ms
+ANALYZE
+Time: 128.440 ms
+ANALYZE
+Time: 5.533 ms
+ANALYZE
+Time: 6.571 ms
+ANALYZE
+Time: 7.044 ms
+ANALYZE
+Time: 268.117 ms
+ANALYZE
+Time: 166.720 ms
+ANALYZE
+Time: 155.025 ms
+ANALYZE
+Time: 201.932 ms
+ANALYZE
+Time: 4.887 ms
+ANALYZE
+Time: 5.600 ms
+ANALYZE
+Time: 5.348 ms
+ANALYZE
+Time: 6.039 ms
+validation: 0|
+# Data health: healthtech
+
+Checked at 2026-12-02T03:33:40Z against schema `reporting_build`.
+This is the build that becomes live when the refresh commits.
+
+| Check | Category | Value | Status | Note |
+|---|---|---|---|---|
+| encounters sourced from a missing patient or provider | source | 335 rows | INFO | inherited from the source, kept at key -1 |
+| patients with an expired discharge and later visits | definitions | 1812 patients | INFO | awaiting the source team on what expired means |
+| procedure codes that pair with every diagnosis code | definitions | 15 codes | INFO | procedures unrelated to diagnoses; question 2 is flagged |
+| bill rows whose encounter is absent | integrity | 0 rows | PASS |  |
+| bills marked paid with nothing paid | money | 16.7 percent | PASS | known defect: status contradicts amounts |
+| bills where charge is not paid plus written off plus outstanding | integrity | 0 rows | PASS |  |
+| difference between summary encounters and fact rows | integrity | 0 rows | PASS |  |
+| eligible discharges with no readmission answer | completeness | 0 rows | PASS | every eligible discharge is true or false |
+| encounters carrying a department | coverage | 58.6 percent | PASS | department exists from 2025-07 only |
+| encounters whose patient or provider resolves but mapped to unknown | integrity | 0 rows | PASS | a reference that resolves in the source must never become unknown |
+| encounters with more than one bill after deduplication | integrity | 0 rows | PASS |  |
+| hours since the layer was built | freshness | 0.0 hours | PASS | the layer is as fresh as the last rebuild |
+| months covered by the layer | coverage | 24 months | PASS | the extract spans 24 months |
+| negative bills | money | 0.10 percent | PASS | treated as refunds |
+
+**Overall: PASS** — 11 pass, 0 warn, 0 fail, 3 info.
+BEGIN
+psql:/lab/sql/30_layer/04_swap.sql:7: NOTICE:  drop cascades to 14 other objects
+DETAIL:  drop cascades to table reporting.dim_date
+drop cascades to table reporting.dim_specialty
+drop cascades to table reporting.dim_department
+drop cascades to table reporting.dim_patient
+drop cascades to table reporting.dim_provider
+drop cascades to table reporting.fact_encounter
+drop cascades to table reporting.fact_diagnosis
+drop cascades to table reporting.fact_procedure
+drop cascades to table reporting.fact_billing
+drop cascades to table reporting.dim_provider_department
+drop cascades to table reporting.agg_specialty_month
+drop cascades to table reporting.agg_specialty_month_revenue
+drop cascades to table reporting.agg_diagnosis_procedure
+drop cascades to table reporting.refresh_metadata
+DROP SCHEMA
+ALTER SCHEMA
+GRANT
+GRANT
+COMMIT
+== refresh healthtech finished 2026-12-02T03:33:41Z

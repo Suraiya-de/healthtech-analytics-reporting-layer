@@ -1,24 +1,24 @@
 Timing is on.
 SET
-Time: 0.217 ms
+Time: 0.297 ms
 COPY 12
-Time: 16.467 ms
+Time: 11.696 ms
 COPY 33
-Time: 6.956 ms
+Time: 6.344 ms
 COPY 318
-Time: 11.399 ms
+Time: 8.728 ms
 COPY 40520
-Time: 314.407 ms
+Time: 286.568 ms
 COPY 138688
-Time: 1239.526 ms (00:01.240)
+Time: 1176.735 ms (00:01.177)
 COPY 255612
-Time: 1946.184 ms (00:01.946)
+Time: 2064.635 ms (00:02.065)
 COPY 126377
-Time: 981.992 ms
+Time: 1013.005 ms (00:01.013)
 COPY 136612
-Time: 792.046 ms
+Time: 990.979 ms
 ANALYZE
-Time: 797.105 ms
+Time: 2179.294 ms (00:02.179)
  table_name  | count  
 -------------+--------
  billing     | 136612
@@ -31,4 +31,4 @@ Time: 797.105 ms
  specialties |     12
 (8 rows)
 
-Time: 42.324 ms
+Time: 95.232 ms
