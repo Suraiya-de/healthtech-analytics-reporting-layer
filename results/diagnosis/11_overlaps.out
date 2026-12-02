@@ -1,0 +1,17 @@
+Timing is on.
+ overlapping_pairs | patients_involved | both_inpatient | different_specialty 
+-------------------+-------------------+----------------+---------------------
+               606 |               520 |             63 |                 561
+(1 row)
+
+Time: 1719.103 ms (00:01.719)
+ patient_id | earlier_encounter | earlier_type | earlier_admission | earlier_discharge | later_encounter | later_type | later_admission | later_discharge 
+------------+-------------------+--------------+-------------------+-------------------+-----------------+------------+-----------------+-----------------
+     700080 |           1078194 | emergency    | 2024-10-29        | 2024-11-12        |         1128364 | inpatient  | 2024-11-06      | 2024-11-07
+     700116 |           1010148 | inpatient    | 2026-04-05        | 2026-04-30        |         1061005 | outpatient | 2026-04-12      | 2026-04-12
+     700116 |           1044327 | inpatient    | 2024-10-22        | 2024-10-25        |         1084515 | outpatient | 2024-10-23      | 2024-10-23
+     700116 |           1001219 | emergency    | 2025-10-04        | 2025-10-10        |         1018908 | outpatient | 2025-10-06      | 2025-10-06
+     700172 |           1041213 | emergency    | 2025-03-22        | 2025-03-31        |         1060437 | outpatient | 2025-03-29      | 2025-03-29
+(5 rows)
+
+Time: 477.800 ms
