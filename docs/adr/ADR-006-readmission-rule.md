@@ -6,20 +6,35 @@
 
 The brief defines a readmission as a discharge followed by a new encounter for
 the same patient within 30 days, and asks for the holes in that definition. The
-literal version returns 33,226 of 138,123 discharges (24.1%), of which 22,185
-(67%) are outpatient follow-ups, 2,247 start on the discharge day, and 1,648
-follow a discharge already flagged `planned_readmission`.
+literal version returns 33,226 of 138,123 discharges (24.1%). Of those, 22,185
+(67%) are outpatient follow-ups and 1,648 follow a discharge already flagged
+`planned_readmission`. A further 2,247 visits start on a discharge day, and the
+literal wording does not say whether they count
+(`results/diagnosis/08_consistency.out`).
 
 ## Decision
 
-A discharge is counted as readmitted when the next encounter for the same patient
-is an **inpatient or emergency** encounter starting **more than 0 and at most 30
-days** after the discharge date, and the index discharge was not flagged
-`planned_readmission`. Encounters with no discharge date cannot be index
-admissions. The specialty credited is the one that discharged the patient.
+A discharge is counted as readmitted when the patient's first **inpatient or
+emergency** encounter after it starts **more than 0 and at most 30 days** after
+the discharge date. Outpatient visits in between do not stop the count. The
+index discharge must not be flagged `planned_readmission`. The specialty
+credited is the one that discharged the patient.
 
-The literal definition is reported beside it as a sensitivity line, so the
-client can see what changes and why.
+Not eligible, so the flag stays empty rather than "no":
+
+- encounters with no discharge date, which cannot be index admissions;
+- discharges flagged `planned_readmission`;
+- encounters whose patient is missing from the source. They all share the
+  "unknown" patient key, and matching on it would let unrelated people readmit
+  each other.
+
+An encounter never counts as its own return, which matters for the rows that end
+before they start (finding 7).
+
+The literal definition is computed at the same refresh as
+`fact_encounter.is_return_30d_literal`: any later visit of any type, 1 to 30
+days after any closed discharge. `sql/40_reports/03_readmission_by_specialty.sql`
+shows both rates side by side, so the client can see what changes and why.
 
 ## Alternatives considered
 

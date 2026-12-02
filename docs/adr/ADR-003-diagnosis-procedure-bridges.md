@@ -1,6 +1,7 @@
 # ADR-003: Diagnoses and procedures stay in bridge tables
 
-**Status:** Accepted (client decision, Phase 0)
+**Status:** Accepted (client decision, Phase 0). The bridges stand; how
+question 2 reads them was changed in Phase 4, see the amendment at the end.
 
 ## Context
 
@@ -30,9 +31,9 @@ Phase 2 that the pairing has no clinical signal in this extract.
 
 Good: each code set can be filtered independently, a diagnosis with no procedure
 still exists, and adding a code type later does not change the encounter grain.
-Bad: question 2 costs a join of 255k against 126k rows, which took 2.8 s at 555k
-encounters and 10.4 s at 1.66M in the baseline. The reporting layer needs
-indexes on `encounter_key` in both bridges to get under budget.
+Bad: question 2 costs a join of the two bridges on every run. Against the source
+it took 2.3 s at 555k encounters and 7.6 s at 1.66M
+(`results/measurements/baseline_4x.csv`, `baseline_12x.csv`).
 
 ## Cost if we are wrong
 
@@ -43,3 +44,11 @@ counted pairs can be added beside the bridges without touching them.
 
 A source fix that makes procedure-diagnosis linkage clinically meaningful, at
 which point a precomputed pair summary becomes worth the refresh cost.
+
+## Amendment (Phase 4)
+
+Measurement overturned the first alternative's rejection. Joining the bridges
+live, even inside the reporting layer, missed the 2 s budget at 1.66M
+encounters, so question 2 now reads `agg_diagnosis_procedure`, a pair summary
+built from these bridges at each refresh. The bridges stay as the detail behind
+it. Numbers and reasoning are in the ADR-004 amendment.

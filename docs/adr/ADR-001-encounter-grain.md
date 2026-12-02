@@ -18,6 +18,12 @@ by encounter, because one encounter carries 1.8 diagnoses and 0.9 procedures on
 average and forcing them into the encounter row would either duplicate the
 encounter or flatten the codes into unqueryable text.
 
+`fact_billing` is also one row per encounter. Duplicate bills are removed first,
+then the remaining bills for a visit are summed into charge, paid, written off
+and outstanding. Payer and status keep one value per visit (the highest
+alphabetically); status is not trusted anyway (finding 3), and no report groups
+by payer.
+
 ## Alternatives considered
 
 - **One row per encounter-diagnosis pair.** Makes diagnosis reporting trivial but

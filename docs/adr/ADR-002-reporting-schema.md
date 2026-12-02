@@ -12,9 +12,14 @@ blocks access during the day.
 ## Decision
 
 One new schema, `reporting`, in the same PostgreSQL instance. A dedicated role
-`reporting_reader` gets `SELECT` on `reporting` only. The refresh job runs as a
-role with `SELECT` on `clinical` and ownership of `reporting`. No analyst gets
+`reporting_reader` gets `SELECT` on `reporting` only, and no analyst gets
 `SELECT` on `clinical` at all.
+
+In this lab the refresh runs as the database owner, because the container has
+one login. Every write in `sql/30_layer/` targets the build schema, never
+`clinical`. In production the job should run as its own role with `SELECT` on
+`clinical` and ownership of `reporting`, so the database enforces what the
+scripts already respect.
 
 ## Alternatives considered
 

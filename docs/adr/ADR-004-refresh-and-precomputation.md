@@ -10,9 +10,10 @@ schedule, and a reader must never see half-loaded data. The extract has no
 `updated_at` column anywhere, so there is no reliable way to see what changed
 between loads.
 
-Baseline evidence: at 555k encounters the four reports take 2.0–2.8 s warm; at
-1.66M they take 5.9–10.4 s (`results/measurements/`). The budget is 2 s per
-report at 1.66M.
+Baseline evidence, against the source: at 555k encounters the four reports take
+1.6–2.3 s warm; at 1.66M they take 3.3–8.2 s
+(`results/measurements/baseline_4x.csv`, `baseline_12x.csv`). The budget is 2 s
+per report at 1.66M.
 
 ## Decision 4a: refresh by building beside the live schema, then swapping
 
@@ -43,6 +44,8 @@ Pre-computed at refresh:
   paid, written-off and outstanding. Answers question 4.
 - `fact_encounter.is_readmission_30d`: the unplanned 30-day rule from ADR-006,
   computed once per discharge instead of a self-join per report.
+- `fact_encounter.is_return_30d_literal`: the brief's literal wording, kept
+  beside it as the sensitivity line ADR-006 promises.
 
 Left live: question 2, a join over the two bridges, and question 3's detail
 (specialty rates come from the flag).
@@ -51,7 +54,7 @@ Left live: question 2, a join over the two bridges, and question 3's detail
 
 - **Indexes only, no summaries.** Q1 and Q4 would still need a full scan of the
   fact and its indexes per report; Q3 needs a patient-history self-join that ran
-  9.4 s at 1.66M. Too close to the budget with no headroom.
+  8.2 s at 1.66M against the source. No headroom against a 2 s budget.
 - **Pre-compute everything, including the top diagnosis-procedure pairs.** Fixes
   the top-N in the table, hides the Phase 2 warning, and multiplies refresh work
   for a report that is already the weakest signal in the data.
@@ -78,12 +81,15 @@ provides reliable change timestamps.
 
 ## Amendment (Phase 4): question 2 joins the pre-computed set
 
-Decision 4b left question 2 live. Measured at 555k encounters it took 2,094 ms
-of server time, with the plan spilling 34 MB to disk per worker; at 1.66M it
-would be roughly 7 s against a 2 s budget. Deduplicating pairs first was slower
-(2,762 ms), and deduplicating each side first slower again (2,841 ms).
+Decision 4b left question 2 live. The live join, kept as
+`sql/45_alternatives/02_pairs_live_join.sql`, measured 2,531.7 ms warm at 555k
+encounters and 7,024.2 ms at 1.66M, 3.5 times the budget. The plan spills each
+worker's sort to disk: 32 to 35 MB at 555k, about 100 MB at 1.66M
+(`results/measurements/pairs_live_join_4x.csv`, `pairs_live_join_12x.csv`,
+`results/alternatives/`).
 
 The original argument against pre-computing pairs was that it would hide the
-Phase 2 data warning and fix the top-N. Both points were wrong: the warning is
-carried by the report, and the top-N was already fixed at 25. `agg_diagnosis_procedure`
-is now built at refresh and question 2 reads it. Client decision, Phase 4.
+Phase 2 data warning and fix the top-N. Both points were wrong: the warning now
+travels as a column in the report's output, and the top-N was already fixed at
+25. `agg_diagnosis_procedure` is built at refresh and question 2 reads it, at
+0.6 ms warm at 1.66M. Client decision, Phase 4.

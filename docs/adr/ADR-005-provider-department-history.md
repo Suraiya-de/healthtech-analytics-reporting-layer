@@ -14,11 +14,19 @@ evidence is `encounters.department_id`, which exists for 14 of 24 months (from
 
 A slowly changing dimension, `dim_provider_department`, with one row per
 provider × department × period: `provider_key`, `department_key`, `valid_from`,
-`valid_to`, `source` (`encounter_observed` or `unknown`), and a `confidence`
-label. Periods are derived from the first and last encounter observed in each
-department; gaps become `unknown` rather than being filled. Reports that need a
-provider's department at a point in time join on the period containing the date
-and show `unknown` when no observation exists.
+`valid_to`, `source` and a `confidence` label (`sql/30_layer/02_load.sql`).
+
+How a period is built:
+
+1. For each provider and month, take the department where they saw the most
+   encounters. Ties go to the lower department id, so the result is repeatable.
+2. Consecutive months in the same department join into one period, from the
+   first day of the first month to the last day of the last.
+3. A month with no department on any of the provider's encounters produces no
+   row. Reports that need a provider's department on a date join on the period
+   containing it, and a missing row reads as "unknown". Nothing is filled in.
+
+Every row carries `source = 'encounter_observed'` and `confidence = 'medium'`.
 
 ## Recoverability statement
 
@@ -40,8 +48,11 @@ and show `unknown` when no observation exists.
   report a department and is exactly what compliance flagged: it invents history
   and would be indefensible in a review.
 - **Current department only, no history.** Fails the requirement outright.
-- **Infer history from encounter mix per provider per month.** Another layer of
-  inference on top of medium-confidence evidence, with no way to validate it.
+- **One row per department a provider ever appears in, from first to last
+  sighting.** Simpler, but a provider who moves A to B and back to A gets two
+  overlapping periods, and a single cover shift stretches a period across months
+  they never worked there. The monthly dominant department avoids both, at the
+  cost of hiding a minority department within a month.
 
 ## Consequences
 
