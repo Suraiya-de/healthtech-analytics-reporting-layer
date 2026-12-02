@@ -1,0 +1,33 @@
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=66968.48..66968.54 rows=25 width=84) (actual time=1382.017..1382.030 rows=25 loops=1)
+   Buffers: shared hit=4329, temp read=4793 written=4801
+   ->  Sort  (cost=66968.48..66969.87 rows=555 width=84) (actual time=1382.015..1382.024 rows=25 loops=1)
+         Sort Key: (count(DISTINCT d.encounter_id)) DESC
+         Sort Method: top-N heapsort  Memory: 29kB
+         Buffers: shared hit=4329, temp read=4793 written=4801
+         ->  GroupAggregate  (cost=62592.53..66952.82 rows=555 width=84) (actual time=1046.564..1381.396 rows=555 loops=1)
+               Group Key: d.icd10_code, pr.cpt_code
+               Buffers: shared hit=4326, temp read=4793 written=4801
+               ->  Sort  (cost=62592.53..63318.32 rows=290316 width=95) (actual time=1045.627..1278.930 rows=237018 loops=1)
+                     Sort Key: d.icd10_code, pr.cpt_code, d.encounter_id
+                     Sort Method: external merge  Disk: 24976kB
+                     Buffers: shared hit=4326, temp read=4793 written=4801
+                     ->  Hash Join  (cost=5566.48..21364.82 rows=290316 width=95) (actual time=65.727..310.189 rows=237018 loops=1)
+                           Hash Cond: (d.encounter_id = pr.encounter_id)
+                           Buffers: shared hit=4320, temp read=1671 written=1671
+                           ->  Seq Scan on diagnoses d  (cost=0.00..5388.12 rows=255612 width=49) (actual time=0.008..48.800 rows=255612 loops=1)
+                                 Filter: (icd10_code IS NOT NULL)
+                                 Buffers: shared hit=2832
+                           ->  Hash  (cost=2751.77..2751.77 rows=126377 width=50) (actual time=65.359..65.361 rows=126377 loops=1)
+                                 Buckets: 131072  Batches: 2  Memory Usage: 6221kB
+                                 Buffers: shared hit=1488, temp written=558
+                                 ->  Seq Scan on procedures pr  (cost=0.00..2751.77 rows=126377 width=50) (actual time=0.009..24.138 rows=126377 loops=1)
+                                       Filter: (cpt_code IS NOT NULL)
+                                       Buffers: shared hit=1488
+ Planning:
+   Buffers: shared hit=133
+ Planning Time: 0.397 ms
+ Execution Time: 1384.825 ms
+(29 rows)
+

@@ -1,0 +1,32 @@
+# PostgreSQL 16 host for this engagement. Written for this lab; the clinical
+# schema, load script and CSVs under M04_Resources/ are the only
+# instructor-provided resources and are mounted read-only.
+#
+# Settings are left at the image defaults on purpose: timings in this repo are
+# only comparable to each other, and changing planner or memory settings would
+# make the before/after numbers depend on tuning as well as on design.
+
+services:
+  db:
+    image: postgres:16
+    container_name: healthtech_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./M04_Resources:/lab/M04_Resources:ro
+      - ./sql:/lab/sql:ro
+      - ./scaled:/lab/scaled:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db_data:
