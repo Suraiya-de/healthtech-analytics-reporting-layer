@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Runs the four baseline queries against the untouched clinical schema and
-# saves each result plus its EXPLAIN (ANALYZE, BUFFERS) plan.
+# Runs every query in one folder and saves each result plus its
+# EXPLAIN (ANALYZE, BUFFERS) plan.
 #
-#   ./scripts/run_baseline.sh [database] [output_dir]
+#   ./scripts/run_reports.sh <sql_dir> [database] [output_dir]
 #
-# Defaults to the sample database and results/baseline/.
+#   ./scripts/run_reports.sh sql/10_baseline healthtech_x4 results/scaled/factor_4
+#   ./scripts/run_reports.sh sql/40_reports  healthtech_x4 results/layer/factor_4
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -12,8 +13,9 @@ set -a
 . ./.env
 set +a
 
-database="${1:-$POSTGRES_DB}"
-out_dir="${2:-results/baseline}"
+sql_dir="${1:?usage: run_reports.sh <sql_dir> [database] [output_dir]}"
+database="${2:-$POSTGRES_DB}"
+out_dir="${3:-results/baseline}"
 mkdir -p "$out_dir"
 
 run_psql() {
@@ -24,7 +26,7 @@ run_psql() {
         "$@"
 }
 
-for query in sql/10_baseline/*.sql; do
+for query in "$sql_dir"/*.sql; do
     stem="$(basename "$query" .sql)"
     echo "== ${stem}"
     run_psql -c '\timing on' -f - < "$query" > "${out_dir}/${stem}.out"

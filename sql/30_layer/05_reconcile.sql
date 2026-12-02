@@ -47,7 +47,7 @@ SELECT
     'raw source' AS item,
     (SELECT round(sum(charge_amount), 2) FROM clinical.billing) AS charge,
     (SELECT round(sum(paid_amount), 2) FROM clinical.billing) AS paid,
-    (SELECT count(*) FROM clinical.billing) AS rows_removed
+    (SELECT count(*) FROM clinical.billing) AS billing_rows
 UNION ALL
 SELECT
     'minus bills on missing encounters',

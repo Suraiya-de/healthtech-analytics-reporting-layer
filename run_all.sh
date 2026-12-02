@@ -71,6 +71,11 @@ for database in "$POSTGRES_DB" "healthtech_x4" "healthtech_x12"; do
     grep -E "^validation|Overall" "results/refresh/${database}.log" | sed 's/^/   /'
 done
 
+for scale in 4 12; do
+    echo "== report outputs and plans: layer at ${scale}x"
+    ./scripts/run_reports.sh sql/40_reports "healthtech_x${scale}" "results/layer/factor_${scale}" > /dev/null
+done
+
 if [ "$run_measurements" -eq 1 ]; then
     for scale in 4 12; do
         echo "== measurements: source vs layer at ${scale}x"
@@ -78,6 +83,10 @@ if [ "$run_measurements" -eq 1 ]; then
             --sql-dir sql/10_baseline --runs 5
         python scripts/measure.py --label "layer_${scale}x" --database "healthtech_x${scale}" \
             --sql-dir sql/40_reports --runs 5
+        python scripts/measure.py --label "pairs_live_join_${scale}x" --database "healthtech_x${scale}" \
+            --sql-dir sql/45_alternatives --runs 5
+        ./scripts/run_reports.sh sql/45_alternatives "healthtech_x${scale}" \
+            "results/alternatives/factor_${scale}" > /dev/null
     done
 fi
 
@@ -85,4 +94,5 @@ echo "== done"
 echo "   sample:     ${POSTGRES_DB}"
 echo "   scaled:     healthtech_x4 (554,752 encounters), healthtech_x12 (1,664,256)"
 echo "   health:     results/health/*.md"
+echo "   reports:    results/layer/"
 echo "   timings:    results/measurements/"

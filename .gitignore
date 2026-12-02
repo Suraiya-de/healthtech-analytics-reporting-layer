@@ -2,3 +2,4 @@
 # Anchored so results/scaled/ stays tracked: that directory holds evidence.
 /scaled/
 *.dump
+__pycache__/
