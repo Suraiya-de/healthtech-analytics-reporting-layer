@@ -1,6 +1,6 @@
 # ADR-005: Provider department history from encounter observations
 
-**Status:** Proposed, awaiting client decision
+**Status:** Accepted (client decision, Phase 3)
 
 ## Context
 

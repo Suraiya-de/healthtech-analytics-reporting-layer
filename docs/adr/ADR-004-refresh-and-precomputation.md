@@ -1,6 +1,6 @@
 # ADR-004: How the layer refreshes, and what it pre-computes
 
-**Status:** Proposed, awaiting client decision
+**Status:** Accepted (client decision, Phase 3)
 
 ## Context
 
