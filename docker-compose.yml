@@ -11,6 +11,10 @@ services:
     image: postgres:16
     container_name: healthtech_db
     restart: unless-stopped
+    # The image default of 64 MB is too small for parallel hash joins over the
+    # scaled extracts; without this the planner fails with
+    # "could not resize shared memory segment".
+    shm_size: 512mb
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
