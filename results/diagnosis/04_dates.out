@@ -1,0 +1,25 @@
+Timing is on.
+                        check_name                         | rows_affected 
+-----------------------------------------------------------+---------------
+ encounters discharged before they were admitted           |           180
+ encounters with a discharge date but no admission date    |             0
+ admissions dated after the extract window ends            |             0
+ admissions dated in the future                            |             0
+ patients born in the future                               |            24
+ patients born after their first admission                 |            57
+ procedures dated before their encounter was admitted      |             0
+ procedures dated after their encounter was discharged     |           159
+ bills dated before their encounter was admitted           |             0
+ bills dated after the extract window ends                 |             0
+ stays longer than 365 days                                |             0
+ dispositions recorded with no discharge date              |           565
+ stays of zero days (admitted and discharged the same day) |         90986
+(13 rows)
+
+Time: 432.883 ms
+ first_admission | last_admission | first_discharge | last_discharge | first_bill | last_bill  | earliest_birth | latest_birth 
+-----------------+----------------+-----------------+----------------+------------+------------+----------------+--------------
+ 2024-09-01      | 2026-08-31     | 2024-08-31      | 2026-08-31     | 2024-09-01 | 2026-08-31 | 1860-02-19     | 2027-09-28
+(1 row)
+
+Time: 85.874 ms

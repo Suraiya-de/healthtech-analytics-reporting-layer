@@ -1,0 +1,22 @@
+Timing is on.
+                           check_name                           | groups | extra_rows 
+----------------------------------------------------------------+--------+------------
+ patient groups sharing a name and date of birth                | 462    | 463
+ encounter groups with the same patient, provider, day and type | 262    | 262
+ encounters with more than one billing row                      | 421    | 421
+ encounters with more than one primary diagnosis                | 1515   | 1517
+(4 rows)
+
+Time: 225.427 ms
+                   check_name                    | rows_affected 
+-------------------------------------------------+---------------
+ NPIs shared by more than one provider           | 0
+ patient names with surrounding whitespace       | 277
+ CPT codes with surrounding whitespace           | 0
+ ICD-10 codes with surrounding whitespace        | 0
+ CPT codes carrying more than one description    | 0
+ ICD-10 codes not in upper case                  | 0
+ ICD-10 codes carrying more than one description | 0
+(7 rows)
+
+Time: 262.145 ms

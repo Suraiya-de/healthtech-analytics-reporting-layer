@@ -1,0 +1,27 @@
+Timing is on.
+           check_name           | rows_affected |   amount   
+--------------------------------+---------------+------------
+ paid missing or zero           |         23032 |          0
+ encounters with no billing row |          2806 |          0
+ paid more than charged         |           577 |  763755.79
+ negative charge amounts        |           141 | -297981.30
+ negative paid amounts          |             0 |          0
+ charge missing or zero         |             0 |          0
+(6 rows)
+
+Time: 90.332 ms
+ billing_rows | min_charge | median_charge |     p99_charge     | max_charge | min_paid | max_paid 
+--------------+------------+---------------+--------------------+------------+----------+----------
+       136612 |  -23317.01 |       344.145 | 16355.114799999948 |   49438.13 |     0.00 | 61269.15
+(1 row)
+
+Time: 94.812 ms
+ payment_status | rows  | rows_with_zero_paid | rows_paid_over_charge | total_charge | total_paid  
+----------------+-------+---------------------+-----------------------+--------------+-------------
+ paid           | 54113 |                9056 |                    98 | 104518459.25 | 72456762.18
+ partially_paid | 27947 |                4573 |                   398 |  53815951.35 | 37398107.60
+ outstanding    | 27444 |                4861 |                    36 |  53618619.65 | 36782812.60
+ written_off    | 27108 |                4542 |                    45 |  53321176.76 | 36975250.27
+(4 rows)
+
+Time: 36.772 ms

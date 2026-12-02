@@ -1,0 +1,49 @@
+Timing is on.
+ encounters_with_provider | disagreeing | pct_disagreeing 
+--------------------------+-------------+-----------------
+                   138448 |        1397 |             1.0
+(1 row)
+
+Time: 26.968 ms
+ encounter_specialty_id | provider_specialty_id | encounters 
+------------------------+-----------------------+------------
+                    111 |                   108 |         21
+                    105 |                   102 |         20
+                    108 |                   104 |         20
+                    112 |                   108 |         19
+                    112 |                   104 |         19
+                    101 |                   103 |         19
+                    102 |                   103 |         17
+                    107 |                   103 |         17
+                    105 |                   103 |         17
+                    103 |                   110 |         17
+                    105 |                   104 |         17
+                    104 |                   107 |         16
+                    104 |                   110 |         16
+                    108 |                   103 |         15
+                    102 |                   104 |         15
+(15 rows)
+
+Time: 21.115 ms
+                               measure                                | value  
+----------------------------------------------------------------------+--------
+ discharged encounters                                                | 138123
+ encounters still open (no discharge date)                            | 565
+ 30-day returns                                                       | 33226
+ 30-day returns whose index discharge was flagged planned_readmission | 1648
+ returns within 7 days                                                | 9472
+ returns within 14 days                                               | 17883
+ returns within 60 days                                               | 50190
+ returns within 90 days                                               | 60958
+ returns that arrive as inpatients                                    | 8689
+ returns that arrive as outpatients                                   | 22185
+ returns that arrive as emergency                                     | 8032
+(11 rows)
+
+Time: 1181.677 ms (00:01.182)
+ visits_starting_on_a_discharge_day | discharges_involved 
+------------------------------------+---------------------
+                               2247 |                2223
+(1 row)
+
+Time: 71.748 ms

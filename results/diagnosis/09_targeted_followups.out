@@ -1,0 +1,72 @@
+Timing is on.
+ visit_type | encounters | same_day | pct_same_day | median_days 
+------------+------------+----------+--------------+-------------
+ outpatient |      80676 |    80574 |         99.9 |           0
+ inpatient  |      29020 |     5150 |         17.7 |           2
+ emergency  |      28427 |     5262 |         18.5 |           2
+(3 rows)
+
+Time: 84.926 ms
+ discharge_disposition | open_encounters 
+-----------------------+-----------------
+ home                  |             439
+ home_health           |              34
+ planned_readmission   |              29
+ transferred           |              27
+ against_advice        |              25
+ expired               |              11
+(6 rows)
+
+Time: 14.713 ms
+ procedures_after_window_end 
+-----------------------------
+                         112
+(1 row)
+
+Time: 14.737 ms
+ patients_discharged_expired | later_encounters 
+-----------------------------+------------------
+                        1812 |            10352
+(1 row)
+
+Time: 40.623 ms
+ patient_groups | extra_rows 
+----------------+------------
+            430 |        430
+(1 row)
+
+Time: 62.662 ms
+ encounter_id | billing_id | charge_amount | paid_amount | payment_status | billed_at  
+--------------+------------+---------------+-------------+----------------+------------
+      1000209 |    8000209 |        727.32 |        0.00 | outstanding    | 2025-04-09
+      1000209 |    8136216 |        727.32 |        0.00 | outstanding    | 2025-04-09
+(2 rows)
+
+Time: 34.553 ms
+ encounters_with_repeat_billing | billing_rows_involved | charge_involved 
+--------------------------------+-----------------------+-----------------
+                            421 |                   842 |      1748660.96
+(1 row)
+
+Time: 142.282 ms
+ payment_status |    payer_type     | rows_affected |  amount   
+----------------+-------------------+---------------+-----------
+ paid           | NHIS              |            33 | -39466.91
+ partially_paid | NHIS              |            20 | -55451.45
+ outstanding    | NHIS              |            12 | -16385.68
+ paid           | corporate         |            11 | -16364.39
+ paid           | private_insurance |             9 |  -3473.64
+ partially_paid | corporate         |             8 | -23813.58
+ paid           | self_pay          |             8 | -34049.47
+ written_off    | self_pay          |             7 | -32960.30
+ written_off    | corporate         |             6 | -17407.18
+ written_off    | NHIS              |             6 | -13603.80
+ outstanding    | private_insurance |             5 | -12262.38
+ partially_paid | self_pay          |             4 |  -3191.20
+ outstanding    | corporate         |             4 |  -6759.16
+ partially_paid | private_insurance |             4 |  -3786.76
+ written_off    | private_insurance |             3 | -10698.80
+ outstanding    | self_pay          |             1 |  -8306.60
+(16 rows)
+
+Time: 16.585 ms

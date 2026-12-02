@@ -1,0 +1,42 @@
+Timing is on.
+              field               |        value        |  rows  
+----------------------------------+---------------------+--------
+ billing.payer_type               | NHIS                |  67940
+ billing.payer_type               | private_insurance   |  23410
+ billing.payer_type               | self_pay            |  22921
+ billing.payer_type               | corporate           |  22341
+ billing.payment_status           | paid                |  54113
+ billing.payment_status           | partially_paid      |  27947
+ billing.payment_status           | outstanding         |  27444
+ billing.payment_status           | written_off         |  27108
+ diagnoses.is_primary             | true                | 137399
+ diagnoses.is_primary             | false               | 118213
+ encounters.admission_source      | walk_in             |  60893
+ encounters.admission_source      | referral            |  42952
+ encounters.admission_source      | ambulance           |  16131
+ encounters.admission_source      | transfer            |  11189
+ encounters.admission_source      | clinic              |   7523
+ encounters.discharge_disposition | home                | 108051
+ encounters.discharge_disposition | home_health         |   9516
+ encounters.discharge_disposition | transferred         |   8206
+ encounters.discharge_disposition | against_advice      |   5264
+ encounters.discharge_disposition | planned_readmission |   4961
+ encounters.discharge_disposition | expired             |   2690
+ encounters.visit_type            | outpatient          |  80676
+ encounters.visit_type            | inpatient           |  29470
+ encounters.visit_type            | emergency           |  28542
+ patients.sex                     | F                   |   6713
+ patients.sex                     | M                   |   6557
+ patients.sex                     | f                   |   3511
+ patients.sex                     | m                   |   3467
+ patients.sex                     | Female              |   3431
+ patients.sex                     | U                   |   3403
+ patients.sex                     | 1                   |   3375
+ patients.sex                     | (NULL)              |   3372
+ patients.sex                     | Male                |   3354
+ patients.sex                     | 2                   |   3337
+ providers.active                 | true                |    306
+ providers.active                 | false               |     12
+(36 rows)
+
+Time: 123.645 ms

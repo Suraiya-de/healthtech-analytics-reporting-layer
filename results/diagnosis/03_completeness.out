@@ -1,0 +1,37 @@
+Timing is on.
+ table_name | total_rows | patient_id | provider_id | department_id | visit_type | admission_date | discharge_date | admission_source | discharge_disposition | specialty_id 
+------------+------------+------------+-------------+---------------+------------+----------------+----------------+------------------+-----------------------+--------------
+ encounters |     138688 |          0 |           0 |         57434 |          0 |              0 |            565 |                0 |                     0 |            0
+(1 row)
+
+Time: 20.346 ms
+ table_name | total_rows | first_name | last_name | date_of_birth | sex  | city | region | registered_at 
+------------+------------+------------+-----------+---------------+------+------+--------+---------------
+ patients   |      40520 |          0 |         0 |             0 | 3372 |    0 |      0 |             0
+(1 row)
+
+Time: 9.146 ms
+ table_name | total_rows | full_name | specialty_id | department_id | npi | active | hired_at 
+------------+------------+-----------+--------------+---------------+-----+--------+----------
+ providers  |        318 |         0 |            0 |             0 |   0 |      0 |        0
+(1 row)
+
+Time: 0.808 ms
+ table_name | total_rows | encounter_id | icd10_code | icd10_description | is_primary | diagnosed_at 
+------------+------------+--------------+------------+-------------------+------------+--------------
+ diagnoses  |     255612 |            0 |          0 |                 0 |          0 |            0
+(1 row)
+
+Time: 23.281 ms
+ table_name | total_rows | encounter_id | cpt_code | cpt_description | performed_at | provider_id 
+------------+------------+--------------+----------+-----------------+--------------+-------------
+ procedures |     126377 |            0 |        0 |               0 |            0 |           0
+(1 row)
+
+Time: 16.516 ms
+ table_name | total_rows | encounter_id | charge_amount | payer_type | billed_at | paid_amount | payment_status 
+------------+------------+--------------+---------------+------------+-----------+-------------+----------------
+ billing    |     136612 |            0 |             0 |          0 |         0 |           0 |              0
+(1 row)
+
+Time: 15.079 ms

@@ -1,0 +1,48 @@
+Timing is on.
+ cpt_code |                            cpt_description                            | pairs 
+----------+-----------------------------------------------------------------------+-------
+ 90837    | Psychotherapy, 60 minutes                                             |   850
+ 85025    | Complete blood count with differential                                |   805
+ 31500    | Intubation, endotracheal, emergency procedure                         |   792
+ 99285    | Emergency department visit, high complexity                           |   788
+ 36415    | Collection of venous blood by venipuncture                            |   784
+ 59400    | Routine obstetric care including antepartum care and vaginal delivery |   780
+ 96413    | Chemotherapy administration, intravenous infusion                     |   771
+ 99213    | Office/outpatient visit, established patient, low complexity          |   765
+(8 rows)
+
+Time: 35.611 ms
+ icd10_code |             icd10_description              | pairs 
+------------+--------------------------------------------+-------
+ I10        | Essential (primary) hypertension           |   820
+ A09        | Infectious gastroenteritis and colitis     |   803
+ I50.9      | Heart failure, unspecified                 |   788
+ N18.3      | Chronic kidney disease, stage 3            |   777
+ B50.9      | Plasmodium falciparum malaria, unspecified |   767
+ J18.9      | Pneumonia, unspecified organism            |   764
+ J45.909    | Unspecified asthma, uncomplicated          |   760
+ F32.9      | Major depressive disorder, single episode  |   757
+(8 rows)
+
+Time: 32.090 ms
+ cpt_code |                            cpt_description                            | distinct_diagnoses | diagnosis_rows 
+----------+-----------------------------------------------------------------------+--------------------+----------------
+ 96413    | Chemotherapy administration, intravenous infusion                     |                 37 |          16610
+ 99213    | Office/outpatient visit, established patient, low complexity          |                 37 |          16044
+ 90837    | Psychotherapy, 60 minutes                                             |                 37 |          16012
+ 36415    | Collection of venous blood by venipuncture                            |                 37 |          15933
+ 59400    | Routine obstetric care including antepartum care and vaginal delivery |                 37 |          15882
+ 27130    | Total hip arthroplasty                                                |                 37 |          15804
+ 85025    | Complete blood count with differential                                |                 37 |          15790
+ 90471    | Immunisation administration                                           |                 37 |          15775
+ 71046    | Radiologic examination, chest, 2 views                                |                 37 |          15690
+ 93000    | Electrocardiogram, routine, with interpretation                       |                 37 |          15662
+(10 rows)
+
+Time: 562.817 ms
+ encounters_with_procedure_and_diagnosis | encounters 
+-----------------------------------------+------------
+                                  237018 |      84536
+(1 row)
+
+Time: 239.150 ms
