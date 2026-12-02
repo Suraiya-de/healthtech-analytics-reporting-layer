@@ -1,0 +1,5 @@
+raw source|1061096828.04|734451730.60|546448
+minus bills on missing encounters|-2544710.24|0.00|1244
+minus duplicate bills on real encounters|-3480459.32|-2387136.88|1676
+expected layer|1055071658.48|732064593.72|0
+actual layer|1055071658.48|732064593.72|0

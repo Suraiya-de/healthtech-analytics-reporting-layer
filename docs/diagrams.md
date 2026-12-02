@@ -39,8 +39,10 @@ erDiagram
 
 ## History and summaries
 
-The provider department dimension carries its own periods, and the two monthly
+The provider department dimension carries its own periods, and the monthly
 summaries are built at refresh rather than queried from the fact each time.
+`agg_diagnosis_procedure` stands alone with no keys into the dimensions: it
+holds counts by code pair, which is what question 2 reads.
 
 ```mermaid
 erDiagram
