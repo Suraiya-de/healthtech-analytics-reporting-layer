@@ -1,42 +1,84 @@
 Timing is on.
-              field               |        value        |  rows  
-----------------------------------+---------------------+--------
- billing.payer_type               | NHIS                |  67940
- billing.payer_type               | private_insurance   |  23410
- billing.payer_type               | self_pay            |  22921
- billing.payer_type               | corporate           |  22341
- billing.payment_status           | paid                |  54113
- billing.payment_status           | partially_paid      |  27947
- billing.payment_status           | outstanding         |  27444
- billing.payment_status           | written_off         |  27108
- diagnoses.is_primary             | true                | 137399
- diagnoses.is_primary             | false               | 118213
- encounters.admission_source      | walk_in             |  60893
- encounters.admission_source      | referral            |  42952
- encounters.admission_source      | ambulance           |  16131
- encounters.admission_source      | transfer            |  11189
- encounters.admission_source      | clinic              |   7523
- encounters.discharge_disposition | home                | 108051
- encounters.discharge_disposition | home_health         |   9516
- encounters.discharge_disposition | transferred         |   8206
- encounters.discharge_disposition | against_advice      |   5264
- encounters.discharge_disposition | planned_readmission |   4961
- encounters.discharge_disposition | expired             |   2690
- encounters.visit_type            | outpatient          |  80676
- encounters.visit_type            | inpatient           |  29470
- encounters.visit_type            | emergency           |  28542
- patients.sex                     | F                   |   6713
- patients.sex                     | M                   |   6557
- patients.sex                     | f                   |   3511
- patients.sex                     | m                   |   3467
- patients.sex                     | Female              |   3431
- patients.sex                     | U                   |   3403
- patients.sex                     | 1                   |   3375
- patients.sex                     | (NULL)              |   3372
- patients.sex                     | Male                |   3354
- patients.sex                     | 2                   |   3337
- providers.active                 | true                |    306
- providers.active                 | false               |     12
-(36 rows)
+              field               |           value            |  rows  
+----------------------------------+----------------------------+--------
+ billing.payer_type               | NHIS                       |  67940
+ billing.payer_type               | private_insurance          |  23410
+ billing.payer_type               | self_pay                   |  22921
+ billing.payer_type               | corporate                  |  22341
+ billing.payment_status           | paid                       |  54113
+ billing.payment_status           | partially_paid             |  27947
+ billing.payment_status           | outstanding                |  27444
+ billing.payment_status           | written_off                |  27108
+ departments.department_name      | Paediatrics                |      3
+ departments.department_name      | General Medicine           |      3
+ departments.department_name      | Obstetrics and Gynaecology |      3
+ departments.department_name      | Pulmonology                |      3
+ departments.department_name      | Emergency Medicine         |      3
+ departments.department_name      | Nephrology                 |      3
+ departments.department_name      | Orthopaedics               |      3
+ departments.department_name      | Cardiology                 |      3
+ departments.department_name      | General Surgery            |      3
+ departments.department_name      | Psychiatry                 |      2
+ departments.department_name      | Oncology                   |      2
+ departments.department_name      | Neurology                  |      2
+ diagnoses.is_primary             | true                       | 137399
+ diagnoses.is_primary             | false                      | 118213
+ encounters.admission_source      | walk_in                    |  60893
+ encounters.admission_source      | referral                   |  42952
+ encounters.admission_source      | ambulance                  |  16131
+ encounters.admission_source      | transfer                   |  11189
+ encounters.admission_source      | clinic                     |   7523
+ encounters.discharge_disposition | home                       | 108051
+ encounters.discharge_disposition | home_health                |   9516
+ encounters.discharge_disposition | transferred                |   8206
+ encounters.discharge_disposition | against_advice             |   5264
+ encounters.discharge_disposition | planned_readmission        |   4961
+ encounters.discharge_disposition | expired                    |   2690
+ encounters.visit_type            | outpatient                 |  80676
+ encounters.visit_type            | inpatient                  |  29470
+ encounters.visit_type            | emergency                  |  28542
+ patients.sex                     | F                          |   6713
+ patients.sex                     | M                          |   6557
+ patients.sex                     | f                          |   3511
+ patients.sex                     | m                          |   3467
+ patients.sex                     | Female                     |   3431
+ patients.sex                     | U                          |   3403
+ patients.sex                     | 1                          |   3375
+ patients.sex                     | (NULL)                     |   3372
+ patients.sex                     | Male                       |   3354
+ patients.sex                     | 2                          |   3337
+ providers.active                 | true                       |    306
+ providers.active                 | false                      |     12
+ specialties.specialty_name       | Cardiology                 |      1
+ specialties.specialty_name       | Orthopaedics               |      1
+ specialties.specialty_name       | Pulmonology                |      1
+ specialties.specialty_name       | Neurology                  |      1
+ specialties.specialty_name       | Emergency Medicine         |      1
+ specialties.specialty_name       | Oncology                   |      1
+ specialties.specialty_name       | Paediatrics                |      1
+ specialties.specialty_name       | Psychiatry                 |      1
+ specialties.specialty_name       | General Medicine           |      1
+ specialties.specialty_name       | General Surgery            |      1
+ specialties.specialty_name       | Nephrology                 |      1
+ specialties.specialty_name       | Obstetrics and Gynaecology |      1
+(60 rows)
 
-Time: 123.645 ms
+Time: 134.099 ms
+              field               | distinct_as_stored | distinct_ignoring_case_and_spaces | padded_rows 
+----------------------------------+--------------------+-----------------------------------+-------------
+ billing.payer_type               |                  4 |                                 4 |           0
+ billing.payment_status           |                  4 |                                 4 |           0
+ departments.department_name      |                 12 |                                12 |           0
+ departments.hospital_name        |                  3 |                                 3 |           0
+ diagnoses.icd10_code             |                 37 |                                37 |           0
+ encounters.admission_source      |                  5 |                                 5 |           0
+ encounters.discharge_disposition |                  6 |                                 6 |           0
+ encounters.visit_type            |                  3 |                                 3 |           0
+ patients.city                    |                  7 |                                 7 |           0
+ patients.region                  |                 10 |                                10 |           0
+ patients.sex                     |                  9 |                                 7 |           0
+ procedures.cpt_code              |                 15 |                                15 |           0
+ specialties.specialty_name       |                 12 |                                12 |           0
+(13 rows)
+
+Time: 2190.592 ms (00:02.191)
