@@ -83,8 +83,8 @@ orphans and the integrity check for references the build lost.
   announced by whoever noticed a strange number in a meeting.
 - The three known defects stay on the page every day. Nobody can hand Efua the
   numbers and call them clean without contradicting the page.
-- The checks that used to be run by hand, if at all, now run in 2.9 seconds at
-  555k visits and 8.8 seconds at 1.66M (`results/health/monitor_timing.txt`),
+- The checks that used to be run by hand, if at all, now run in 2.4 seconds at
+  555k visits and 6.8 seconds at 1.66M (`results/health/monitor_timing.txt`),
   inside a rebuild that already happens.
 
 ## Limits

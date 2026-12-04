@@ -1,7 +1,7 @@
 # Should any of this move to MongoDB?
 
 **For:** Dr. Efua Mensah, HealthTech Analytics
-**Date:** 2 December 2026
+**Date:** 4 December 2026
 
 Half the team wants to move the data to MongoDB. This answers what a document or
 key-value store is genuinely better at, what it would cost here, and why the
@@ -45,7 +45,7 @@ three to five tables at once.
   The reporting layer currently compensates for that by validating every build
   against the source before going live. A document store would remove the
   remaining structure without adding any.
-- **It is already fast enough.** Under 0.01 to 0.41 seconds at three times
+- **It is already fast enough.** Under 0.01 to 0.46 seconds at three times
   today's size, on default settings, against a two-second budget
   (`docs/performance.md`). A move would be paid
   for in rewriting and re-validating, not in speed.

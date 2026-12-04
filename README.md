@@ -11,12 +11,22 @@ Median of five warm runs per report:
 
 | | Source schema | Reporting layer |
 |---|---|---|
-| Four reports, 554,752 encounters | 1.6–2.3 s | 0.0005–0.15 s |
-| Four reports, 1,664,256 encounters | 3.3–8.2 s | 0.0006–0.41 s |
+| Four reports, 554,752 encounters | 2.0–3.1 s | 0.0009–0.17 s |
+| Four reports, 1,664,256 encounters | 4.1–9.7 s | 0.0015–0.46 s |
 
-Budget: 2 s per report at 1.66M. Slowest layer report, cold or warm, is
-readmissions at 413.5 ms, 21% of the budget. Raw data: `results/measurements/layer_4x.csv`, `layer_12x.csv`,
-`baseline_4x.csv`, `baseline_12x.csv`. Method and limits:
+Per report at 1,664,256 encounters, warm median in milliseconds:
+
+| Report | Source | Layer |
+|---|---|---|
+| Busy by specialty | 6,925.5 | 4.5 |
+| Diagnosis and procedure pairs | 9,659.7 | 1.5 |
+| Readmissions by specialty | 9,715.3 | 456.7 |
+| Revenue by specialty | 4,144.8 | 1.9 |
+
+Budget: 2 s per report at 1.66M. The slowest layer report is readmissions:
+524.0 ms on its cold run, 26% of the budget. Raw data, one row per report:
+`results/measurements/layer_4x.csv`, `layer_12x.csv`, `baseline_4x.csv`,
+`baseline_12x.csv`. Method, cold runs and limits:
 [docs/performance.md](docs/performance.md).
 
 Fourteen data problems are recorded and ranked in
@@ -47,8 +57,10 @@ every check and test, is my own work.
 ## Quick start
 
 Prerequisites: Docker Desktop (or Docker Engine) with Compose v2, Python 3.10 or
-later (tested on 3.15.2), and a Bash shell: Git Bash on Windows, Terminal on
-macOS or Linux. The Python scripts use the standard library only, so there is no
+later (the scripts use the `str | None` type syntax added in 3.10), and a Bash
+shell: Git Bash on Windows, Terminal on macOS or Linux. Every timing here was
+taken with Python 3.15.2, the version `python --version` reports on the test
+machine; `measure.py` writes it into `results/measurements/environment.txt`. The Python scripts use the standard library only, so there is no
 `requirements.txt` to install. No PostgreSQL client is needed on the host;
 every command runs `psql` inside the container.
 
@@ -66,10 +78,16 @@ the 12× copy (1,664,256), loads all three, rebuilds the reporting layer in each
 and saves every report's output and plan under `results/layer/`. The scaled
 CSVs are generated on the first run and reused after that; they are ignored by
 git, and `python scripts/scale_up.py --factor 4 --out scaled/factor_4`
-regenerates one by hand.
+regenerates one by hand. The generator uses no random numbers, so there is no
+seed to record: the same factor always writes byte-identical files
+(`results/load/scale_up_determinism.txt`).
+
+The database publishes no port on the host; every script runs `psql` inside
+the container. To connect a desktop client, add the opt-in override:
+`docker compose -f docker-compose.yml -f compose.ports.yml up -d`.
 
 `./run_all.sh --measure` also re-times every report at both scales. That full
-run took 15 minutes 38 seconds on this machine, with the scaled CSVs already
+run took 24 minutes 30 seconds on this machine, with the scaled CSVs already
 generated.
 
 ## Running the reports
@@ -86,8 +104,9 @@ milliseconds.
 ## Tests and benchmarks
 
 ```bash
-./scripts/healthcheck.sh healthtech_x12    # 14 data checks, exit 1 on failure
-./scripts/refresh.sh healthtech_x12        # rebuild, validate, health check, swap
+./scripts/setup_roles.sh healthtech_x12    # one-time: build and reader roles
+./scripts/healthcheck.sh healthtech_x12    # 14 health checks on the data, exit 1 on failure
+./scripts/refresh.sh healthtech_x12        # rebuild, 13 build checks, health checks, swap
 ./scripts/demo_gate.sh healthtech_x4       # a broken build is refused, live layer unchanged
 ./scripts/verify_rebuild.sh                # fresh database from the 4x CSVs, reports compared
 ./scripts/run_diagnosis.sh healthtech      # the diagnosis queries, raw output
@@ -96,18 +115,27 @@ python scripts/measure.py --label layer_12x --database healthtech_x12 \
     --sql-dir sql/40_reports --runs 5
 ```
 
-The lab bundle has no test suite. The checks above are mine: 13 validation
-checks inside every refresh (`sql/30_layer/03_validate.sql`), the 14 health
-checks, the gate demo and the rebuild comparison.
+The lab bundle has no test suite. The checks above are mine, in two separate
+sets that both run inside every refresh:
+
+- **13 build checks** (`sql/30_layer/03_validate.sql`): does the build match
+  the source? Row counts, the money identity, readmission coverage, summary
+  totals.
+- **14 health checks** (`sql/50_health/01_health_checks.sql`): is the data
+  itself healthy? Integrity, coverage, money, freshness and known defects.
+
+Plus the gate demo and the rebuild comparison.
 
 ## Repo map
 
 ```
-docker-compose.yml            PostgreSQL 16; provided resources mounted read-only
+docker-compose.yml            PostgreSQL 16; provided resources mounted read-only; no host port
+compose.ports.yml             opt-in override that publishes the port on loopback
 .env.example                  connection settings, no secrets
 run_all.sh                    rebuild everything from a clean checkout
 scripts/
   scale_up.py                 grow the extract by copying encounters and children
+  setup_roles.sh              one-time: create the build and reader roles for a database
   load_scaled.sh              create healthtech_x<N> and load a scaled extract
   refresh.sh                  build reporting_build, validate, health check, swap
   healthcheck.sh              14 checks, writes results/health/<db>.md
@@ -154,10 +182,23 @@ are built at refresh: volume by specialty and month, revenue by specialty and
 month, and diagnosis-procedure pairs. Provider department history is a table of
 observed periods. Diagrams: [docs/diagrams.md](docs/diagrams.md).
 
-The nightly refresh builds into `reporting_build`, checks the build against the
-source (row counts, the money identity, readmission coverage, summary totals),
-runs the health checks, then replaces `reporting` in one transaction. A failure
-at any step leaves the previous layer live.
+The nightly refresh runs as `reporting_builder`, builds into `reporting_build`,
+checks the build against the source (row counts, the money identity,
+readmission coverage, summary totals), runs the health checks, then replaces
+`reporting` in one transaction. A failure at any step leaves the previous layer
+live. The `reporting` schema belongs entirely to the build: anything created in
+it by hand is dropped at the next swap.
+
+## Access
+
+Analysts never get a password from this repository. The roles are group roles
+without a login (`sql/30_layer/00_role.sql`); each analyst gets their own login
+and membership:
+
+```sql
+CREATE ROLE analyst_name LOGIN;          -- then \password analyst_name
+GRANT reporting_reader TO analyst_name;  -- reads reporting, nothing in clinical
+```
 
 ## Refresh schedule
 
@@ -170,7 +211,9 @@ page. The schedule entry for the database server:
 0 2 * * *  cd /opt/healthtech-reporting && ./scripts/refresh.sh healthtech >> results/refresh/cron.log 2>&1
 ```
 
-This line was not installed here: the lab ran on a Windows laptop. The command it
+`/opt/healthtech-reporting` stands for wherever this repository is cloned on
+the database server; it is not a folder in the repository. This line was not
+installed here: the lab ran on a Windows laptop. The command it
 calls was run, and its logs are in `results/refresh/`. On Windows Server the
 same command goes in Task Scheduler through Git Bash. A failed refresh exits 1
 and leaves the previous night's layer live, so the scheduler's failure alert is
@@ -205,8 +248,9 @@ Client documents: [memo](docs/memo-to-dr-mensah.md),
   demonstration of the layer, not clinical evidence.
 - The health-check thresholds are this project's choices, not agreed clinical
   or financial limits.
-- The refresh runs as the database owner here, because the container has one
-  login. Production should give it a role that can only read `clinical`
-  (ADR-002).
+- The refresh runs as `reporting_builder`, which can read `clinical` and not
+  write it. In the lab it gets there by switching role from the one admin
+  login; production should give the scheduler its own login that is a member
+  of `reporting_builder` (ADR-002).
 - The scale factor, generator and measurement script are mine, because the
   bundle did not include the program's versions (see "What was provided").

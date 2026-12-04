@@ -11,15 +11,25 @@ blocks access during the day.
 
 ## Decision
 
-One new schema, `reporting`, in the same PostgreSQL instance. A dedicated role
-`reporting_reader` gets `SELECT` on `reporting` only, and no analyst gets
-`SELECT` on `clinical` at all.
+One new schema, `reporting`, in the same PostgreSQL instance, with two roles
+created once per database by `scripts/setup_roles.sh` (`sql/30_layer/00_role.sql`):
 
-In this lab the refresh runs as the database owner, because the container has
-one login. Every write in `sql/30_layer/` targets the build schema, never
-`clinical`. In production the job should run as its own role with `SELECT` on
-`clinical` and ownership of `reporting`, so the database enforces what the
-scripts already respect.
+- `reporting_builder` runs the refresh. It has `SELECT` on `clinical`, owns
+  `reporting_build` and `reporting`, and has no write privilege on `clinical`,
+  so the database enforces what the scripts already respect.
+- `reporting_reader` gets `SELECT` on `reporting` only. No analyst gets
+  `SELECT` on `clinical` at all.
+
+Both are group roles without a login. A person or the scheduler gets a login
+role of their own and is made a member (`GRANT reporting_reader TO analyst`),
+with the password set from the team's secrets store. In this lab the container
+has one admin login, so `refresh.sh` connects with it and switches to
+`reporting_builder` for the session. Every refresh log ends with the privilege
+check `f|f|t`: the builder cannot write `clinical`, the reader cannot read
+`clinical`, the reader can read `reporting`.
+
+**Amendment.** The first version ran the refresh as the database owner and
+recorded that as a limitation. The builder role replaced it after review.
 
 ## Alternatives considered
 

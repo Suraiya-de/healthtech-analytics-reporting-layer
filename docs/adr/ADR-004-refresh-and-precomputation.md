@@ -11,7 +11,7 @@ schedule, and a reader must never see half-loaded data. The extract has no
 between loads.
 
 Baseline evidence, against the source: at 555k encounters the four reports take
-1.6–2.3 s warm; at 1.66M they take 3.3–8.2 s
+2.0–3.1 s warm; at 1.66M they take 4.1–9.7 s
 (`results/measurements/baseline_4x.csv`, `baseline_12x.csv`). The budget is 2 s
 per report at 1.66M.
 
@@ -82,9 +82,9 @@ provides reliable change timestamps.
 ## Amendment (Phase 4): question 2 joins the pre-computed set
 
 Decision 4b left question 2 live. The live join, kept as
-`sql/45_alternatives/02_pairs_live_join.sql`, measured 2,531.7 ms warm at 555k
-encounters and 7,024.2 ms at 1.66M, 3.5 times the budget. The plan spills each
-worker's sort to disk: 32 to 35 MB at 555k, about 100 MB at 1.66M
+`sql/45_alternatives/02_pairs_live_join.sql`, measured 3,201.7 ms warm at 555k
+encounters and 10,911.4 ms at 1.66M, 5.5 times the budget. The plan spills each
+worker's sort to disk: 32 to 34 MB at 555k, about 100 MB at 1.66M
 (`results/measurements/pairs_live_join_4x.csv`, `pairs_live_join_12x.csv`,
 `results/alternatives/`).
 
@@ -92,4 +92,4 @@ The original argument against pre-computing pairs was that it would hide the
 Phase 2 data warning and fix the top-N. Both points were wrong: the warning now
 travels as a column in the report's output, and the top-N was already fixed at
 25. `agg_diagnosis_procedure` is built at refresh and question 2 reads it, at
-0.6 ms warm at 1.66M. Client decision, Phase 4.
+1.5 ms warm at 1.66M. Client decision, Phase 4.

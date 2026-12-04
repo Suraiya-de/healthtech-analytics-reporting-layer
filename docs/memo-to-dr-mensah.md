@@ -1,7 +1,7 @@
 # Reports you can open in a meeting
 
 **For:** Dr. Efua Mensah, Director of Clinical Informatics, HealthTech Analytics
-**Date:** 2 December 2026
+**Date:** 4 December 2026
 
 ## What you asked for, and what we built
 
@@ -13,11 +13,11 @@ Analysts can read it and cannot see the clinical tables.
 
 | Typical time to open | Clinical system today, 555,000 visits | Reporting area, 555,000 visits | Reporting area, 1.66 million visits |
 |---|---|---|---|
-| Slowest of the four | 2.3 seconds | 0.15 seconds | 0.41 seconds |
-| Fastest of the four | 1.6 seconds | under 0.01 seconds | under 0.01 seconds |
+| Slowest of the four | 3.1 seconds | 0.17 seconds | 0.46 seconds |
+| Fastest of the four | 2.0 seconds | under 0.01 seconds | under 0.01 seconds |
 
 Your budget was two seconds per report at three times today's size. The slowest
-report uses a fifth of it. Indexes on the clinical system would speed up these
+report uses about a quarter of it. Indexes on the clinical system would speed up these
 queries but keep the load that made your DBA lock analysts out, and slow every
 clinical write. MongoDB would lose the links between visits, bills and diagnoses
 that the four reports depend on. A separate note covers where MongoDB would fit.
@@ -51,7 +51,7 @@ visits, which is a reasonable but indirect source.
    penalty year. A few days. 24% and 11% lead to very different conversations.
 3. Ask what "expired" means. 1,812 patients are recorded as dying and then seen
    again. Publish no mortality figure until this is settled.
-4. Keep the nightly refresh. It takes six minutes at three times today's size.
+4. Keep the nightly refresh. It takes under ten minutes at three times today's size.
    If a night's refresh fails, the previous night's reports stay up and the
    data health page says so.
 
