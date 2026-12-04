@@ -1,0 +1,8 @@
+# Opt-in override that publishes PostgreSQL on the host's loopback address,
+# for a desktop SQL client. Not needed by any script in this repository.
+#
+#   docker compose -f docker-compose.yml -f compose.ports.yml up -d
+services:
+  db:
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"

@@ -63,6 +63,9 @@ done
 
 for database in "$POSTGRES_DB" "healthtech_x4" "healthtech_x12"; do
     echo "== reporting layer: ${database}"
+    # One-time role setup, repeated here because the load above recreated the
+    # clinical tables and their grants.
+    ./scripts/setup_roles.sh "$database" | sed 's/^/   /'
     # refresh.sh writes its own log under results/refresh/, so no redirect here.
     ./scripts/refresh.sh "$database" > /dev/null 2>&1 || {
         echo "   refresh failed, see results/refresh/${database}.log"

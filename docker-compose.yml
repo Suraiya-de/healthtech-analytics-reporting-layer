@@ -19,8 +19,10 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
-    ports:
-      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    # No port is published: every script runs psql inside the container, so
+    # the database is not reachable from the host by default. To connect a
+    # desktop client, opt in with the override:
+    #   docker compose -f docker-compose.yml -f compose.ports.yml up -d
     volumes:
       - db_data:/var/lib/postgresql/data
       - ./M04_Resources:/lab/M04_Resources:ro

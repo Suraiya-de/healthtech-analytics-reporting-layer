@@ -19,8 +19,10 @@ export MSYS2_ARG_CONV_EXCL='*'
 database="${1:-$POSTGRES_DB}"
 out="results/health/gate_demo_${database}.txt"
 
+# Runs as reporting_builder, the role a real refresh uses, so the copied build
+# has the same owner as one refresh.sh would make.
 psql_run() {
-    docker compose exec -T db psql -U "$POSTGRES_USER" -d "$database" -v ON_ERROR_STOP=1 "$@"
+    docker compose exec -T -e PGOPTIONS="-c role=reporting_builder" db psql         -U "$POSTGRES_USER" -d "$database" -v ON_ERROR_STOP=1 "$@"
 }
 
 live_build_time() {

@@ -40,6 +40,7 @@ report() {
         -v scaled_dir=/lab/scaled/factor_4 -f /lab/sql/00_load_scaled.sql \
         | grep -E "^ (encounters|billing) "
 
+    ./scripts/setup_roles.sh "$fresh" > /dev/null
     ./scripts/refresh.sh "$fresh" > /dev/null
     grep "^validation" "results/refresh/${fresh}.log"
 
