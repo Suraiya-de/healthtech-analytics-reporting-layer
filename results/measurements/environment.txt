@@ -1,5 +1,9 @@
-database: healthtech_x12
-cpus=8 memory=16653119488
+server: the one PostgreSQL container in docker-compose.yml. The sample,
+4x and 12x databases all run in it and the settings below are
+instance-wide, so they apply to every timing in results/measurements/.
+last written by a run against: healthtech_x12
+python: 3.15.2
+cpus=8 memory=16653115392
 
          server_version          
 ---------------------------------

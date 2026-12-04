@@ -1,15 +1,15 @@
 # Data health: healthtech_rebuild
 
-Checked at 2026-12-02T11:38:50Z against schema `reporting_build`.
+Checked at 2026-12-04T12:42:44Z against schema `reporting_build`.
 This is the build that becomes live when the refresh commits.
 
 | Check | Category | Value | Status | Note |
 |---|---|---|---|---|
 | encounters sourced from a missing patient or provider | source | 1340 rows | INFO | inherited from the source, kept at key -1 |
-| patients with an expired discharge and later visits | definitions | 1812 patients | INFO | awaiting the source team on what expired means |
+| patients with an expired discharge and later visits | definitions | 1812 patients | INFO | open question: owner is the clinical system team (memo recommendation 3); no mortality figure is published until they answer |
 | procedure codes that pair with every diagnosis code | definitions | 15 codes | INFO | procedures unrelated to diagnoses; question 2 is flagged |
 | bill rows whose encounter is absent | integrity | 0 rows | PASS |  |
-| bills marked paid with nothing paid | money | 16.7 percent | PASS | known defect: status contradicts amounts |
+| bills marked paid with nothing paid | money | 16.7 percent | PASS | known defect (finding 3), not clean: PASS means no drift from the 16.7% found at diagnosis; warns above 18, fails above 25 |
 | bills where charge is not paid plus written off plus outstanding | integrity | 0 rows | PASS |  |
 | difference between summary encounters and fact rows | integrity | 0 rows | PASS |  |
 | eligible discharges with no readmission answer | completeness | 0 rows | PASS | every eligible discharge is true or false |

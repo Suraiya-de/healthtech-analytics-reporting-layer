@@ -1,7 +1,7 @@
-== refresh healthtech_x12 started 2026-12-02T11:24:52Z
-DO
-DROP SCHEMA
+== refresh healthtech_x12 started 2026-12-04T12:20:11Z
+running as: reporting_builder
 NOTICE:  schema "reporting_build" does not exist, skipping
+DROP SCHEMA
 CREATE SCHEMA
 CREATE TABLE
 CREATE TABLE
@@ -28,78 +28,78 @@ CREATE INDEX
 CREATE INDEX
 Timing is on.
 SET
-Time: 0.302 ms
+Time: 0.236 ms
 INSERT 0 812
-Time: 808.176 ms
+Time: 709.371 ms
 INSERT 0 13
-Time: 3.872 ms
+Time: 2.562 ms
 INSERT 0 34
-Time: 4.174 ms
+Time: 2.543 ms
 INSERT 0 40521
-Time: 151.369 ms
+Time: 125.941 ms
 INSERT 0 319
-Time: 5.216 ms
+Time: 4.132 ms
 INSERT 0 1664256
-Time: 22930.099 ms (00:22.930)
+Time: 29956.505 ms (00:29.957)
 UPDATE 1597188
-Time: 124856.317 ms (02:04.856)
+Time: 168096.543 ms (02:48.097)
 UPDATE 1656336
-Time: 78622.723 ms (01:18.623)
+Time: 107137.228 ms (01:47.137)
 INSERT 0 3067344
-Time: 47171.167 ms (00:47.171)
+Time: 55055.301 ms (00:55.055)
 INSERT 0 1516524
-Time: 14418.687 ms (00:14.419)
+Time: 19081.178 ms (00:19.081)
 INSERT 0 1630584
-Time: 16635.190 ms (00:16.635)
+Time: 21275.824 ms (00:21.276)
 INSERT 0 494
-Time: 534.302 ms
+Time: 692.791 ms
 INSERT 0 864
-Time: 3294.656 ms (00:03.295)
+Time: 4014.914 ms (00:04.015)
 INSERT 0 288
-Time: 3877.922 ms (00:03.878)
+Time: 4311.981 ms (00:04.312)
 INSERT 0 555
-Time: 11335.888 ms (00:11.336)
+Time: 15729.210 ms (00:15.729)
 INSERT 0 1
-Time: 129.917 ms
+Time: 143.854 ms
 ANALYZE
-Time: 4.850 ms
+Time: 4.911 ms
 ANALYZE
-Time: 84.642 ms
+Time: 95.662 ms
 ANALYZE
-Time: 4.641 ms
+Time: 5.034 ms
 ANALYZE
-Time: 6.955 ms
+Time: 3.197 ms
 ANALYZE
-Time: 7.474 ms
+Time: 3.333 ms
 ANALYZE
-Time: 239.389 ms
+Time: 275.390 ms
 ANALYZE
-Time: 225.900 ms
+Time: 323.196 ms
 ANALYZE
-Time: 219.399 ms
+Time: 273.501 ms
 ANALYZE
-Time: 213.092 ms
+Time: 248.253 ms
 ANALYZE
-Time: 3.965 ms
+Time: 3.758 ms
 ANALYZE
-Time: 4.230 ms
+Time: 5.117 ms
 ANALYZE
-Time: 3.958 ms
+Time: 4.971 ms
 ANALYZE
-Time: 4.384 ms
+Time: 5.313 ms
 validation: 0|
 # Data health: healthtech_x12
 
-Checked at 2026-12-02T11:30:44Z against schema `reporting_build`.
+Checked at 2026-12-04T12:29:23Z against schema `reporting_build`.
 This is the build that becomes live when the refresh commits.
 
 | Check | Category | Value | Status | Note |
 |---|---|---|---|---|
 | encounters sourced from a missing patient or provider | source | 4020 rows | INFO | inherited from the source, kept at key -1 |
-| patients with an expired discharge and later visits | definitions | 1812 patients | INFO | awaiting the source team on what expired means |
+| patients with an expired discharge and later visits | definitions | 1812 patients | INFO | open question: owner is the clinical system team (memo recommendation 3); no mortality figure is published until they answer |
 | procedure codes that pair with every diagnosis code | definitions | 15 codes | INFO | procedures unrelated to diagnoses; question 2 is flagged |
 | bill rows whose encounter is absent | integrity | 0 rows | PASS |  |
-| bills marked paid with nothing paid | money | 16.7 percent | PASS | known defect: status contradicts amounts |
+| bills marked paid with nothing paid | money | 16.7 percent | PASS | known defect (finding 3), not clean: PASS means no drift from the 16.7% found at diagnosis; warns above 18, fails above 25 |
 | bills where charge is not paid plus written off plus outstanding | integrity | 0 rows | PASS |  |
 | difference between summary encounters and fact rows | integrity | 0 rows | PASS |  |
 | eligible discharges with no readmission answer | completeness | 0 rows | PASS | every eligible discharge is true or false |
@@ -112,7 +112,7 @@ This is the build that becomes live when the refresh commits.
 
 **Overall: PASS** — 11 pass, 0 warn, 0 fail, 3 info.
 BEGIN
-psql:/lab/sql/30_layer/04_swap.sql:7: NOTICE:  drop cascades to 14 other objects
+psql:/lab/sql/30_layer/04_swap.sql:13: NOTICE:  drop cascades to 14 other objects
 DETAIL:  drop cascades to table reporting.dim_date
 drop cascades to table reporting.dim_specialty
 drop cascades to table reporting.dim_department
@@ -132,4 +132,5 @@ ALTER SCHEMA
 GRANT
 GRANT
 COMMIT
-== refresh healthtech_x12 finished 2026-12-02T11:30:45Z
+privileges (builder writes clinical | reader reads clinical | reader reads reporting): f|f|t
+== refresh healthtech_x12 finished 2026-12-04T12:29:25Z

@@ -1,2 +1,2 @@
 query,cold_ms,median_warm_ms,min_warm_ms,max_warm_ms,warm_runs
-02_pairs_live_join,8907.4,7024.2,6802.8,9310.8,5
+02_pairs_live_join,10191.8,10911.4,9401.3,12581.4,5

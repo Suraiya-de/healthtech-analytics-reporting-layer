@@ -28,4 +28,4 @@ Timing is on.
  I10        | Essential (primary) hypertension                              | 50590    | Lithotripsy, extracorporeal shock wave                                |       3132 | Not clinical evidence: procedures in this extract are unrelated to diagnoses (docs/findings.md, finding 1)
 (25 rows)
 
-Time: 2.801 ms
+Time: 2.722 ms

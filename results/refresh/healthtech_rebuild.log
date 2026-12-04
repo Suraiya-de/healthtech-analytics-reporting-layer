@@ -1,7 +1,7 @@
-== refresh healthtech_rebuild started 2026-12-02T11:37:19Z
-DO
-NOTICE:  schema "reporting_build" does not exist, skipping
+== refresh healthtech_rebuild started 2026-12-04T12:41:18Z
+running as: reporting_builder
 DROP SCHEMA
+NOTICE:  schema "reporting_build" does not exist, skipping
 CREATE SCHEMA
 CREATE TABLE
 CREATE TABLE
@@ -28,78 +28,78 @@ CREATE INDEX
 CREATE INDEX
 Timing is on.
 SET
-Time: 0.257 ms
+Time: 0.295 ms
 INSERT 0 812
-Time: 248.795 ms
+Time: 245.627 ms
 INSERT 0 13
-Time: 4.011 ms
+Time: 2.688 ms
 INSERT 0 34
-Time: 6.157 ms
+Time: 2.897 ms
 INSERT 0 40521
-Time: 168.927 ms
+Time: 130.770 ms
 INSERT 0 319
-Time: 5.981 ms
+Time: 3.669 ms
 INSERT 0 554752
-Time: 7618.733 ms (00:07.619)
+Time: 7147.950 ms (00:07.148)
 UPDATE 532396
-Time: 19197.056 ms (00:19.197)
+Time: 18938.322 ms (00:18.938)
 UPDATE 552112
-Time: 17237.965 ms (00:17.238)
+Time: 15976.339 ms (00:15.976)
 INSERT 0 1022448
-Time: 10939.251 ms (00:10.939)
+Time: 9213.464 ms (00:09.213)
 INSERT 0 505508
-Time: 4490.667 ms (00:04.491)
+Time: 4126.759 ms (00:04.127)
 INSERT 0 543528
-Time: 5703.654 ms (00:05.704)
+Time: 6236.729 ms (00:06.237)
 INSERT 0 494
-Time: 233.059 ms
+Time: 194.637 ms
 INSERT 0 864
-Time: 1065.234 ms (00:01.065)
+Time: 980.303 ms
 INSERT 0 288
-Time: 1200.680 ms (00:01.201)
+Time: 1084.959 ms (00:01.085)
 INSERT 0 555
-Time: 5492.534 ms (00:05.493)
+Time: 5188.507 ms (00:05.189)
 INSERT 0 1
-Time: 46.368 ms
+Time: 47.728 ms
 ANALYZE
-Time: 4.213 ms
+Time: 3.638 ms
 ANALYZE
-Time: 77.987 ms
+Time: 61.799 ms
 ANALYZE
-Time: 4.694 ms
+Time: 3.353 ms
 ANALYZE
-Time: 3.369 ms
+Time: 2.055 ms
 ANALYZE
-Time: 3.562 ms
+Time: 1.973 ms
 ANALYZE
-Time: 219.369 ms
+Time: 180.616 ms
 ANALYZE
-Time: 131.446 ms
+Time: 118.310 ms
 ANALYZE
-Time: 99.341 ms
+Time: 94.119 ms
 ANALYZE
-Time: 138.024 ms
+Time: 139.412 ms
 ANALYZE
-Time: 4.096 ms
+Time: 2.821 ms
 ANALYZE
-Time: 4.823 ms
+Time: 5.183 ms
 ANALYZE
-Time: 4.281 ms
+Time: 4.355 ms
 ANALYZE
-Time: 5.344 ms
+Time: 5.280 ms
 validation: 0|
 # Data health: healthtech_rebuild
 
-Checked at 2026-12-02T11:38:50Z against schema `reporting_build`.
+Checked at 2026-12-04T12:42:44Z against schema `reporting_build`.
 This is the build that becomes live when the refresh commits.
 
 | Check | Category | Value | Status | Note |
 |---|---|---|---|---|
 | encounters sourced from a missing patient or provider | source | 1340 rows | INFO | inherited from the source, kept at key -1 |
-| patients with an expired discharge and later visits | definitions | 1812 patients | INFO | awaiting the source team on what expired means |
+| patients with an expired discharge and later visits | definitions | 1812 patients | INFO | open question: owner is the clinical system team (memo recommendation 3); no mortality figure is published until they answer |
 | procedure codes that pair with every diagnosis code | definitions | 15 codes | INFO | procedures unrelated to diagnoses; question 2 is flagged |
 | bill rows whose encounter is absent | integrity | 0 rows | PASS |  |
-| bills marked paid with nothing paid | money | 16.7 percent | PASS | known defect: status contradicts amounts |
+| bills marked paid with nothing paid | money | 16.7 percent | PASS | known defect (finding 3), not clean: PASS means no drift from the 16.7% found at diagnosis; warns above 18, fails above 25 |
 | bills where charge is not paid plus written off plus outstanding | integrity | 0 rows | PASS |  |
 | difference between summary encounters and fact rows | integrity | 0 rows | PASS |  |
 | eligible discharges with no readmission answer | completeness | 0 rows | PASS | every eligible discharge is true or false |
@@ -113,9 +113,10 @@ This is the build that becomes live when the refresh commits.
 **Overall: PASS** — 11 pass, 0 warn, 0 fail, 3 info.
 BEGIN
 DROP SCHEMA
-psql:/lab/sql/30_layer/04_swap.sql:7: NOTICE:  schema "reporting" does not exist, skipping
+psql:/lab/sql/30_layer/04_swap.sql:13: NOTICE:  schema "reporting" does not exist, skipping
 ALTER SCHEMA
 GRANT
 GRANT
 COMMIT
-== refresh healthtech_rebuild finished 2026-12-02T11:38:51Z
+privileges (builder writes clinical | reader reads clinical | reader reads reporting): f|f|t
+== refresh healthtech_rebuild finished 2026-12-04T12:42:45Z

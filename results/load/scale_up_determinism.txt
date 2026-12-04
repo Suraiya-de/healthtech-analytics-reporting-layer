@@ -1,0 +1,11 @@
+Determinism check, 2026-12-04: python scripts/scale_up.py --factor 4 into a fresh folder,
+then cmp against scaled/factor_4/data, file by file.
+
+identical billing.csv
+identical departments.csv
+identical diagnoses.csv
+identical encounters.csv
+identical patients.csv
+identical procedures.csv
+identical providers.csv
+identical specialties.csv

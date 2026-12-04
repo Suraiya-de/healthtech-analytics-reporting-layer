@@ -1,2 +1,2 @@
-healthtech_x4 healthcheck_ms 2923
-healthtech_x12 healthcheck_ms 8760
+healthtech_x4 healthcheck_ms 2395
+healthtech_x12 healthcheck_ms 6797

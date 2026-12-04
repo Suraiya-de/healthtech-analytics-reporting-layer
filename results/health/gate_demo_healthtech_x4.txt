@@ -1,4 +1,4 @@
-live layer built at: 2026-12-02 11:24:36.178361+00
+live layer built at: 2026-12-04 12:19:55.793614+00
 NOTICE:  schema "reporting_build" does not exist, skipping
 build copied, one broken bill injected
 | bills where charge is not paid plus written off plus outstanding | integrity | 1 rows | FAIL |  |
@@ -6,18 +6,18 @@ build copied, one broken bill injected
 health check exit code: 1
 NOTICE:  drop cascades to 14 other objects
 DETAIL:  drop cascades to table reporting_build.dim_date
-drop cascades to table reporting_build.dim_department
-drop cascades to table reporting_build.fact_diagnosis
-drop cascades to table reporting_build.dim_specialty
-drop cascades to table reporting_build.dim_patient
 drop cascades to table reporting_build.dim_provider
-drop cascades to table reporting_build.fact_encounter
-drop cascades to table reporting_build.fact_procedure
 drop cascades to table reporting_build.fact_billing
+drop cascades to table reporting_build.dim_specialty
+drop cascades to table reporting_build.dim_department
+drop cascades to table reporting_build.dim_patient
+drop cascades to table reporting_build.fact_encounter
+drop cascades to table reporting_build.fact_diagnosis
+drop cascades to table reporting_build.fact_procedure
 drop cascades to table reporting_build.dim_provider_department
 drop cascades to table reporting_build.agg_specialty_month
 drop cascades to table reporting_build.agg_specialty_month_revenue
 drop cascades to table reporting_build.agg_diagnosis_procedure
 drop cascades to table reporting_build.refresh_metadata
-live layer built at: 2026-12-02 11:24:36.178361+00
+live layer built at: 2026-12-04 12:19:55.793614+00
 RESULT: gate refused the build; live layer unchanged

@@ -1,6 +1,6 @@
- eligible_discharges | readmissions_30d | readmission_rate_pct | closed_discharges | literal_returns_30d | literal_rate_pct 
----------------------+------------------+----------------------+-------------------+---------------------+------------------
-              532396 |            58816 |                 11.0 |            552112 |              133436 |             24.2
+ eligible_discharges | readmissions_30d | readmission_rate_pct | literal_eligible_discharges | literal_returns_30d | literal_rate_pct 
+---------------------+------------------+----------------------+-----------------------------+---------------------+------------------
+              532396 |            58816 |                 11.0 |                      552112 |              133436 |             24.2
 (1 row)
 
  billed_encounters |    charged    |  collected   | collected_pct | marked_paid | marked_paid_nothing_paid 

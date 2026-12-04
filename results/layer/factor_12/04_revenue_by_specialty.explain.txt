@@ -1,33 +1,33 @@
                                                                   QUERY PLAN                                                                  
 ----------------------------------------------------------------------------------------------------------------------------------------------
- Sort  (cost=39.29..40.01 rows=288 width=57) (actual time=0.638..0.655 rows=288 loops=1)
+ Sort  (cost=39.29..40.01 rows=288 width=57) (actual time=0.604..0.620 rows=288 loops=1)
    Sort Key: d.full_date, s.specialty_name
    Sort Method: quicksort  Memory: 50kB
    Buffers: shared hit=82
-   ->  Nested Loop  (cost=1.58..27.53 rows=288 width=57) (actual time=0.124..0.400 rows=288 loops=1)
+   ->  Nested Loop  (cost=1.58..27.53 rows=288 width=57) (actual time=0.044..0.325 rows=288 loops=1)
          Buffers: shared hit=76
-         ->  Hash Join  (cost=1.29..8.89 rows=288 width=57) (actual time=0.032..0.140 rows=288 loops=1)
+         ->  Hash Join  (cost=1.29..8.89 rows=288 width=57) (actual time=0.031..0.131 rows=288 loops=1)
                Hash Cond: (r.specialty_key = s.specialty_key)
                Buffers: shared hit=4
-               ->  Seq Scan on agg_specialty_month_revenue r  (cost=0.00..6.60 rows=288 width=48) (actual time=0.008..0.047 rows=288 loops=1)
+               ->  Seq Scan on agg_specialty_month_revenue r  (cost=0.00..6.60 rows=288 width=48) (actual time=0.008..0.041 rows=288 loops=1)
                      Filter: (specialty_key <> '-1'::integer)
                      Buffers: shared hit=3
-               ->  Hash  (cost=1.13..1.13 rows=13 width=17) (actual time=0.012..0.013 rows=13 loops=1)
+               ->  Hash  (cost=1.13..1.13 rows=13 width=17) (actual time=0.010..0.011 rows=13 loops=1)
                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
                      Buffers: shared hit=1
-                     ->  Seq Scan on dim_specialty s  (cost=0.00..1.13 rows=13 width=17) (actual time=0.002..0.003 rows=13 loops=1)
+                     ->  Seq Scan on dim_specialty s  (cost=0.00..1.13 rows=13 width=17) (actual time=0.002..0.004 rows=13 loops=1)
                            Buffers: shared hit=1
-         ->  Memoize  (cost=0.29..0.47 rows=1 width=8) (actual time=0.001..0.001 rows=1 loops=288)
+         ->  Memoize  (cost=0.29..0.47 rows=1 width=8) (actual time=0.000..0.000 rows=1 loops=288)
                Cache Key: r.month_key
                Cache Mode: logical
                Hits: 264  Misses: 24  Evictions: 0  Overflows: 0  Memory Usage: 3kB
                Buffers: shared hit=72
-               ->  Index Scan using dim_date_pkey on dim_date d  (cost=0.28..0.46 rows=1 width=8) (actual time=0.005..0.005 rows=1 loops=24)
+               ->  Index Scan using dim_date_pkey on dim_date d  (cost=0.28..0.46 rows=1 width=8) (actual time=0.003..0.003 rows=1 loops=24)
                      Index Cond: (date_key = r.month_key)
                      Buffers: shared hit=72
  Planning:
-   Buffers: shared hit=241
- Planning Time: 0.754 ms
- Execution Time: 0.745 ms
+   Buffers: shared hit=242
+ Planning Time: 0.796 ms
+ Execution Time: 0.738 ms
 (29 rows)
 

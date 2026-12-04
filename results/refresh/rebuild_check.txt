@@ -1,4 +1,5 @@
-== rebuild check started 2026-12-02T11:37:01Z
+== rebuild check started 2026-12-04T12:40:57Z
+NOTICE:  database "healthtech_rebuild" does not exist, skipping
 psql:schema.sql:6: NOTICE:  schema "clinical" does not exist, skipping
  billing     |  546448
  encounters  |  554752
@@ -7,4 +8,4 @@ validation: 0|
 02_diagnosis_procedure_combos: identical (29 lines)
 03_readmission_by_specialty: identical (16 lines)
 04_revenue_by_specialty: identical (292 lines)
-== rebuild check finished 2026-12-02T11:38:58Z, 0 report(s) differ
+== rebuild check finished 2026-12-04T12:42:52Z, 0 report(s) differ

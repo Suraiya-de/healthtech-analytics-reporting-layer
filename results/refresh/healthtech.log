@@ -1,5 +1,5 @@
-== refresh healthtech started 2026-12-02T11:22:46Z
-DO
+== refresh healthtech started 2026-12-04T12:17:40Z
+running as: reporting_builder
 NOTICE:  schema "reporting_build" does not exist, skipping
 DROP SCHEMA
 CREATE SCHEMA
@@ -28,78 +28,78 @@ CREATE INDEX
 CREATE INDEX
 Timing is on.
 SET
-Time: 0.353 ms
+Time: 0.256 ms
 INSERT 0 812
-Time: 151.297 ms
+Time: 92.731 ms
 INSERT 0 13
-Time: 4.574 ms
+Time: 4.499 ms
 INSERT 0 34
-Time: 5.172 ms
+Time: 4.399 ms
 INSERT 0 40521
-Time: 252.995 ms
+Time: 176.838 ms
 INSERT 0 319
-Time: 7.042 ms
+Time: 8.528 ms
 INSERT 0 138688
-Time: 2306.893 ms (00:02.307)
+Time: 2643.667 ms (00:02.644)
 UPDATE 133099
-Time: 6280.889 ms (00:06.281)
+Time: 7658.070 ms (00:07.658)
 UPDATE 138028
-Time: 5705.827 ms (00:05.706)
+Time: 5887.326 ms (00:05.887)
 INSERT 0 255612
-Time: 3355.086 ms (00:03.355)
+Time: 2471.787 ms (00:02.472)
 INSERT 0 126377
-Time: 1028.942 ms (00:01.029)
+Time: 1092.181 ms (00:01.092)
 INSERT 0 135882
-Time: 1266.587 ms (00:01.267)
+Time: 1819.590 ms (00:01.820)
 INSERT 0 494
-Time: 57.137 ms
+Time: 81.722 ms
 INSERT 0 864
-Time: 207.138 ms
+Time: 212.547 ms
 INSERT 0 288
-Time: 280.976 ms
+Time: 309.860 ms
 INSERT 0 555
-Time: 1149.672 ms (00:01.150)
+Time: 1151.400 ms (00:01.151)
 INSERT 0 1
-Time: 15.679 ms
+Time: 16.662 ms
 ANALYZE
-Time: 4.256 ms
+Time: 3.523 ms
 ANALYZE
-Time: 74.549 ms
+Time: 73.265 ms
 ANALYZE
-Time: 4.342 ms
+Time: 3.415 ms
 ANALYZE
-Time: 3.287 ms
+Time: 2.509 ms
 ANALYZE
-Time: 3.277 ms
+Time: 2.405 ms
 ANALYZE
-Time: 158.137 ms
+Time: 171.429 ms
 ANALYZE
-Time: 99.742 ms
+Time: 118.997 ms
 ANALYZE
-Time: 83.618 ms
+Time: 93.997 ms
 ANALYZE
-Time: 109.861 ms
+Time: 119.906 ms
 ANALYZE
-Time: 4.350 ms
+Time: 2.829 ms
 ANALYZE
-Time: 4.454 ms
+Time: 3.324 ms
 ANALYZE
-Time: 3.899 ms
+Time: 3.105 ms
 ANALYZE
-Time: 4.127 ms
+Time: 3.142 ms
 validation: 0|
 # Data health: healthtech
 
-Checked at 2026-12-02T11:23:16Z against schema `reporting_build`.
+Checked at 2026-12-04T12:18:13Z against schema `reporting_build`.
 This is the build that becomes live when the refresh commits.
 
 | Check | Category | Value | Status | Note |
 |---|---|---|---|---|
 | encounters sourced from a missing patient or provider | source | 335 rows | INFO | inherited from the source, kept at key -1 |
-| patients with an expired discharge and later visits | definitions | 1812 patients | INFO | awaiting the source team on what expired means |
+| patients with an expired discharge and later visits | definitions | 1812 patients | INFO | open question: owner is the clinical system team (memo recommendation 3); no mortality figure is published until they answer |
 | procedure codes that pair with every diagnosis code | definitions | 15 codes | INFO | procedures unrelated to diagnoses; question 2 is flagged |
 | bill rows whose encounter is absent | integrity | 0 rows | PASS |  |
-| bills marked paid with nothing paid | money | 16.7 percent | PASS | known defect: status contradicts amounts |
+| bills marked paid with nothing paid | money | 16.7 percent | PASS | known defect (finding 3), not clean: PASS means no drift from the 16.7% found at diagnosis; warns above 18, fails above 25 |
 | bills where charge is not paid plus written off plus outstanding | integrity | 0 rows | PASS |  |
 | difference between summary encounters and fact rows | integrity | 0 rows | PASS |  |
 | eligible discharges with no readmission answer | completeness | 0 rows | PASS | every eligible discharge is true or false |
@@ -112,7 +112,7 @@ This is the build that becomes live when the refresh commits.
 
 **Overall: PASS** — 11 pass, 0 warn, 0 fail, 3 info.
 BEGIN
-psql:/lab/sql/30_layer/04_swap.sql:7: NOTICE:  drop cascades to 14 other objects
+psql:/lab/sql/30_layer/04_swap.sql:13: NOTICE:  drop cascades to 14 other objects
 DETAIL:  drop cascades to table reporting.dim_date
 drop cascades to table reporting.dim_specialty
 drop cascades to table reporting.dim_department
@@ -132,4 +132,5 @@ ALTER SCHEMA
 GRANT
 GRANT
 COMMIT
-== refresh healthtech finished 2026-12-02T11:23:16Z
+privileges (builder writes clinical | reader reads clinical | reader reads reporting): f|f|t
+== refresh healthtech finished 2026-12-04T12:18:15Z

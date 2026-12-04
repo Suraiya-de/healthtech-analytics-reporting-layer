@@ -1,16 +1,16 @@
                                                              QUERY PLAN                                                             
 ------------------------------------------------------------------------------------------------------------------------------------
- Limit  (cost=30.21..30.27 rows=25 width=130) (actual time=0.333..0.337 rows=25 loops=1)
+ Limit  (cost=30.21..30.27 rows=25 width=130) (actual time=0.497..0.501 rows=25 loops=1)
    Buffers: shared hit=15
-   ->  Sort  (cost=30.21..31.60 rows=555 width=130) (actual time=0.331..0.333 rows=25 loops=1)
+   ->  Sort  (cost=30.21..31.60 rows=555 width=130) (actual time=0.495..0.498 rows=25 loops=1)
          Sort Key: encounters DESC, icd10_code, cpt_code
          Sort Method: top-N heapsort  Memory: 33kB
          Buffers: shared hit=15
-         ->  Seq Scan on agg_diagnosis_procedure  (cost=0.00..14.55 rows=555 width=130) (actual time=0.013..0.130 rows=555 loops=1)
+         ->  Seq Scan on agg_diagnosis_procedure  (cost=0.00..14.55 rows=555 width=130) (actual time=0.013..0.152 rows=555 loops=1)
                Buffers: shared hit=9
  Planning:
    Buffers: shared hit=90
- Planning Time: 0.392 ms
- Execution Time: 0.361 ms
+ Planning Time: 0.343 ms
+ Execution Time: 0.525 ms
 (12 rows)
 
