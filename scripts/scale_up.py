@@ -10,6 +10,11 @@ defect in the sample (orphaned encounter references, duplicate billing rows,
 negative charges, department_id empty before the system upgrade) reappears
 unchanged at scale.
 
+The output is deterministic by construction: there is no random number
+generator and so no seed. Copy k of every source row gets the same values with
+its ids shifted by k times the offset, so the same factor always produces
+byte-identical CSVs.
+
 Writes <out>/data/*.csv with the source headers and column order.
 """
 

@@ -32,6 +32,8 @@ FROM (
 ) AS unbilled;
 
 \echo 'checks with one injected fault:'
-\i /lab/sql/50_health/01_health_checks.sql
+-- \ir resolves next to this file, so the demo does not depend on where the
+-- sql folder is mounted.
+\ir 01_health_checks.sql
 
 ROLLBACK;

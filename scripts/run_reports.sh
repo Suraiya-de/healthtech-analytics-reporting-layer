@@ -6,6 +6,10 @@
 #
 #   ./scripts/run_reports.sh sql/10_baseline healthtech_x4 results/scaled/factor_4
 #   ./scripts/run_reports.sh sql/40_reports  healthtech_x4 results/layer/factor_4
+#
+# Each file must hold a single SELECT. The plan is taken by putting EXPLAIN in
+# front of the file's text, with psql meta-command lines (those starting with a
+# backslash) removed first, because EXPLAIN cannot wrap them.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -30,7 +34,7 @@ for query in "$sql_dir"/*.sql; do
     stem="$(basename "$query" .sql)"
     echo "== ${stem}"
     run_psql -c '\timing on' -f - < "$query" > "${out_dir}/${stem}.out"
-    { printf 'EXPLAIN (ANALYZE, BUFFERS, COSTS true, SUMMARY true)\n'; cat "$query"; } \
+    { printf 'EXPLAIN (ANALYZE, BUFFERS, COSTS true, SUMMARY true)\n'; grep -v '^[[:space:]]*\\' "$query"; } \
         | run_psql -f - > "${out_dir}/${stem}.explain.txt"
 done
 

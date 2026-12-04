@@ -91,8 +91,16 @@ def write_environment(env: dict[str, str], database: str, destination: pathlib.P
         capture_output=True,
         text=True,
     ).stdout.strip()
+    python_version = sys.version.split()[0]
     destination.write_text(
-        f"database: {database}\n{docker_info}\n\n{settings}", encoding="utf-8"
+        "server: the one PostgreSQL container in docker-compose.yml. The sample,\n"
+        "4x and 12x databases all run in it and the settings below are\n"
+        "instance-wide, so they apply to every timing in results/measurements/.\n"
+        f"last written by a run against: {database}\n"
+        f"python: {python_version}\n"
+        f"{docker_info}\n\n{settings}",
+        encoding="utf-8",
+        newline="\n",
     )
 
 

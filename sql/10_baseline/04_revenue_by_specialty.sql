@@ -1,13 +1,16 @@
 -- Q4: revenue by specialty by month, from billing.
--- Charge, paid and unpaid are separate measures. Paid is the headline
--- collected measure; the other two are kept so the gap is visible.
+-- Charge and paid are separate measures; paid is the headline collected
+-- measure. The source has no written-off or outstanding column, so the gap is
+-- one figure here. It is named after the two layer columns it equals
+-- (written_off_amount + outstanding_amount in sql/40_reports/04), which the
+-- layer splits by payment_status at refresh.
 SELECT
     s.specialty_name,
     date_trunc('month', b.billed_at)::date AS month_start,
     count(DISTINCT b.encounter_id) AS billed_encounters,
     sum(b.charge_amount) AS charge_amount,
     sum(b.paid_amount) AS paid_amount,
-    sum(b.charge_amount - b.paid_amount) AS unpaid_amount
+    sum(b.charge_amount - b.paid_amount) AS written_off_plus_outstanding_amount
 FROM clinical.billing AS b
 JOIN clinical.encounters AS e
     ON e.encounter_id = b.encounter_id

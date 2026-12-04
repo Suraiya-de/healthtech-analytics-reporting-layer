@@ -1,6 +1,9 @@
 -- Q2 as first built: pairs counted live by joining the two bridges at query
 -- time. Kept only so the ADR-004 amendment can be re-measured; the shipped
 -- report reads agg_diagnosis_procedure instead.
+-- encounter_key is the source encounter_id carried over unchanged
+-- (sql/30_layer/02_load.sql), so counting distinct encounter_key here counts
+-- the same encounters as count(DISTINCT encounter_id) in the baseline query.
 SELECT
     dg.icd10_code,
     min(dg.icd10_description) AS icd10_description,

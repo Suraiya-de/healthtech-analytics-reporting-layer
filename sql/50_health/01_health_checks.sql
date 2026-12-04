@@ -124,7 +124,8 @@ WITH metrics AS (
         round(100.0 * count(*) FILTER (WHERE coalesce(paid_amount, 0) = 0) / nullif(count(*), 0), 1),
         'percent',
         'max', 18::numeric, 25::numeric,
-        'known defect: status contradicts amounts'
+        -- PASS here is a drift check on an accepted defect, not a clean result.
+        'known defect (finding 3), not clean: PASS means no drift from the 16.7% found at diagnosis; warns above 18, fails above 25'
     FROM :sch.fact_billing
     WHERE payment_status = 'paid'
     UNION ALL
@@ -144,7 +145,7 @@ WITH metrics AS (
         count(DISTINCT earlier.patient_key)::numeric,
         'patients',
         'info', 0::numeric, 0::numeric,
-        'awaiting the source team on what expired means'
+        'open question: owner is the clinical system team (memo recommendation 3); no mortality figure is published until they answer'
     FROM :sch.fact_encounter AS earlier
     JOIN :sch.fact_encounter AS later
         ON later.patient_key = earlier.patient_key

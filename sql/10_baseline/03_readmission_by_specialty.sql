@@ -2,6 +2,15 @@
 -- A readmission is a later encounter for the same patient admitted within 30
 -- days of the index discharge. Only discharged encounters can be readmitted;
 -- the specialty credited is the one that discharged the patient.
+--
+-- Like-for-like with the layer's literal flag (is_return_30d_literal in
+-- sql/30_layer/02_load.sql): both take a later admission strictly after the
+-- discharge day and at most 30 days after it, of any visit type, never the
+-- encounter itself. The one difference is the denominator: this query keeps
+-- discharges whose patient_id has no row in clinical.patients, which the layer
+-- maps to key -1 and leaves out. At 4x the per-specialty return counts are
+-- identical and the discharge counts differ by those rows only
+-- (results/scaled/factor_4 and results/layer/factor_4, file 03).
 WITH discharges AS (
     SELECT
         e.encounter_id,
